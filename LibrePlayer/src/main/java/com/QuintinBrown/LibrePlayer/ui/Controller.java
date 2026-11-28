@@ -273,6 +273,8 @@ public class Controller {
         }
     }
 
+    public Duration getPosition(){return PLAYER.getPosition();}
+
     public List<Long> getPlaybackQueue(){return playbackQueue.getQueue();}
 
     public Long getCurrentTrackID(){return currentTrackID;}
