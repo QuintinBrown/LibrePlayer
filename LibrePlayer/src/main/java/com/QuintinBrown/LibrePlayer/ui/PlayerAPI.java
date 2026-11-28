@@ -138,4 +138,8 @@ public class PlayerAPI {
         controller.seek(seekTime);
         logger.info("playerAPI: skipped to: {} seconds", positionSeconds);
     }
+
+    public Duration getPosition() {
+        return controller.getPosition();
+    }
 }
