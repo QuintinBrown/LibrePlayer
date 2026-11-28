@@ -1,6 +1,7 @@
 package com.QuintinBrown.LibrePlayer.ui;
 
 import java.io.File;
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -238,6 +239,17 @@ public class Controller {
 
     private void notifyQueueIndexChanged() {
         notifyUI(UIEventType.QUEUE_INDEX_CHANGED, getQueueIndex());
+    }
+
+    public void seek(Duration position) {
+        PLAYER.seek(position);
+        notifyUI(UIEventType.SEEK, position.toMillis() / 1000.0);
+    }
+
+    public void reportPlaybackPosition() {
+        double position = PLAYER.getPosition().toMillis() / 1000.0;
+
+        notifyUI(UIEventType.POSITION, position);
     }
 
     public List<Long> getPlaybackQueue(){return playbackQueue.getQueue();}
