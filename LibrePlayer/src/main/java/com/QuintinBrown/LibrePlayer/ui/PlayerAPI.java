@@ -1,5 +1,7 @@
 package com.QuintinBrown.LibrePlayer.ui;
 
+import java.time.Duration;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -128,5 +130,12 @@ public class PlayerAPI {
         logger.info("playerAPI: playQueuedTrack called");
         controller.playTrackAtQueue(index);
         logger.info("playerAPI: playing queued track at index {}", index);
+    }
+
+    public void seek(Double positionSeconds) {
+        Duration seekTime = Duration.ofMillis((long) (positionSeconds * 1000));
+        logger.info("playerAPI: seek called");
+        controller.seek(seekTime);
+        logger.info("playerAPI: skipped to: {} seconds", positionSeconds);
     }
 }
