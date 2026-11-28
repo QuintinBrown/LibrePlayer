@@ -6,5 +6,6 @@ public enum UIEventType {
     QUEUE_CHANGED,
     QUEUE_INDEX_CHANGED,
     VOLUME_CHANGED,
-    SEEK
+    SEEK,
+    POSITION
 }
