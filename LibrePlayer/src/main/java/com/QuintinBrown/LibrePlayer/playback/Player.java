@@ -1,7 +1,11 @@
 package com.QuintinBrown.LibrePlayer.playback;
 
 import java.nio.file.Path;
+import java.time.Duration;
+import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 
+import org.bytedeco.ffmpeg.global.avformat;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,19 +18,21 @@ public class Player implements AutoCloseable {
     private final Decoder decoder;
     private final AudioOutput output;
 
-    private DatabaseManager manager;
+    private final DatabaseManager manager;
 
     private Thread playbackThread;
 
     private volatile PlaybackState state = PlaybackState.STOPPED;
 
-    private byte[] buffer;
+    private final byte[] buffer;
 
     private volatile boolean running;
     private volatile boolean paused;
     private volatile boolean closed;
 
     private Runnable onTrackFinish;
+
+    private final AtomicReference<Duration> pendingSeek = new AtomicReference<>();
 
     public Player(DatabaseManager manager) {
         this.decoder = new Decoder();
@@ -40,6 +46,15 @@ public class Player implements AutoCloseable {
 
         try {
             while (running) {
+
+                Duration seekRequest = pendingSeek.getAndSet(null);
+                if (seekRequest != null) {
+                    decoder.seek(seekRequest, avformat.AVSEEK_FLAG_BACKWARD);
+                    output.flush();
+
+                    LOGGER.info("Processed seek: {}", seekRequest);
+                }
+
                 if (paused) {
                     Thread.sleep(10);
                     continue;
@@ -231,6 +246,20 @@ public class Player implements AutoCloseable {
     public void setOnTrackFinished(Runnable callback) {
         this.onTrackFinish = callback;
     }
+
+    public void seek(Duration position) {
+        Objects.requireNonNull(position);
+
+        if (position.isNegative()) {
+            position = Duration.ZERO;
+        }
+
+        pendingSeek.set(position);
+
+        LOGGER.info("Seek to: {}", position);
+    }
+
+    public Duration getPosition() {return decoder.getCurrentTime();}
 
     public PlaybackState getState() {return state;}
 }
