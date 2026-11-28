@@ -4,6 +4,9 @@ import java.io.File;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,12 +34,20 @@ public class Controller {
 
     private final CopyOnWriteArrayList<UIEventListener> uiEventListeners = new CopyOnWriteArrayList<>();
 
+    private final ScheduledExecutorService positionScheduler = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread thread = new Thread(r, "Playback Position Reporter");
+        thread.setDaemon(true);
+        return thread;
+    });
+
 
     public Controller() {
         this.playbackQueue = new PlaybackQueue();
         this.PLAYER = new Player(database);
 
         PLAYER.setOnTrackFinished(this::playNextTrack);
+
+        positionScheduler.scheduleAtFixedRate(this::reportPlaybackPosition, 0, 200, TimeUnit.MILLISECONDS);
     }
 
     public void openFile() {
@@ -175,6 +186,7 @@ public class Controller {
     }
 
     public void shutdown() {
+        positionScheduler.shutdownNow();
         PLAYER.close();
     } 
 
@@ -247,9 +259,18 @@ public class Controller {
     }
 
     public void reportPlaybackPosition() {
-        double position = PLAYER.getPosition().toMillis() / 1000.0;
 
-        notifyUI(UIEventType.POSITION, position);
+        if (PLAYER.getState() != PlaybackState.PLAYING) {
+            return;
+        }
+
+        try {
+            double position = PLAYER.getPosition().toMillis() / 1000.0;
+
+            notifyUI(UIEventType.POSITION, position);
+        } catch (Exception e) {
+            logger.error("Failed to report plaback position", e);
+        }
     }
 
     public List<Long> getPlaybackQueue(){return playbackQueue.getQueue();}
