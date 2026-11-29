@@ -3,6 +3,7 @@ package com.QuintinBrown.LibrePlayer.playback;
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.DataLine;
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.SourceDataLine;
 
@@ -106,5 +107,28 @@ public class JavaSoundOutput implements AudioOutput {
             line.stop();
             line.flush();
         }
+    }
+
+    @Override 
+    public void setVolume(float volume) {
+        if (line == null || !line.isOpen()) {
+            return;
+        }
+
+        FloatControl gainControl = (FloatControl) line.getControl(FloatControl.Type.MASTER_GAIN);
+
+        float dB;
+
+        // Non-linear volume scaling
+
+        if (volume == 0.0f) {
+            dB = gainControl.getMinimum();
+        } else {
+            dB = (float) (20.0 * Math.log10(volume));
+        }
+
+        dB = Math.max(gainControl.getMinimum(), Math.min(gainControl.getMaximum(), dB));
+
+        gainControl.setValue(dB);
     }
 }
