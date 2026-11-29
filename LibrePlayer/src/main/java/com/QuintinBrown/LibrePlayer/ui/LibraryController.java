@@ -149,6 +149,7 @@ public class LibraryController {
             track.addProperty("artists", trackData.getValue().getArtists().toString());
             track.addProperty("trackNumber", trackData.getValue().getTrackNumber());
             track.addProperty("duration", trackData.getValue().getLengthSeconds());
+            track.addProperty("discNumber", trackData.getValue().getDiscNumber());
             tracks.add(track);
         }
 
@@ -174,6 +175,8 @@ public class LibraryController {
         metadata.addProperty("album", album != null ? album.getName() : "Unknown Album");
 
         metadata.addProperty("releaseDate",album != null ? album.getReleaseDate() : "");
+
+        metadata.addProperty("discNumber", track.getDiscNumber());
 
         Path coverPath = album.getCoverPath();
         String artworkPath = coverPath != null ? coverPath.toAbsolutePath().toUri().toString() : null;
