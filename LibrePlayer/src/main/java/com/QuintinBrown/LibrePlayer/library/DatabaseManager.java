@@ -508,7 +508,8 @@ public class DatabaseManager {
                     LOGGER.info("Database retrieved {} track IDs: {}", tracks.size(), tracks);
                     String coverPathString = rs.getString("cover_path");
                     String folderPathString = rs.getString("folder_path");
-                    AlbumMetadata album = new AlbumMetadata(rs.getString("name"), folderPathString != null ? Paths.get(folderPathString) : null, coverPathString != null ? Paths.get(coverPathString) : null, rs.getString("release_date"), rs.getInt("length"), rs.getInt("discs"), tracks, artists, null);
+                    String thumbnailPathString = rs.getString("thumbnail_path");
+                    AlbumMetadata album = new AlbumMetadata(rs.getString("name"), folderPathString != null ? Paths.get(folderPathString) : null, coverPathString != null ? Paths.get(coverPathString) : null, rs.getString("release_date"), rs.getInt("length"), rs.getInt("discs"), tracks, artists, null, thumbnailPathString != null ? Paths.get(thumbnailPathString) : null);
                     LOGGER.info("getAlbums() is returning AlbumMetadata");
                     return album;
                 } else {
