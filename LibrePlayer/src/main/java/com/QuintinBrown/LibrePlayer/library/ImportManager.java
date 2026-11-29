@@ -1,5 +1,6 @@
 package com.QuintinBrown.LibrePlayer.library;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -31,18 +32,37 @@ public class ImportManager {
         try {
             long albumID = database.insertAlbum(album);
 
-            if (album.getCoverPath() == null) {
-                try {
-                    Path artworkPath = generator.generate(albumID, album);
-                    album.setArtworkPath(artworkPath);
+            Path coverPath = album.getCoverPath();
 
-                    if (artworkPath != null) {
-                        album.setArtworkPath(artworkPath);
-                        database.updateAlbumArtwork(albumID, artworkPath);
+            if (coverPath == null || !Files.exists(coverPath)) {
+                try {
+                    coverPath = generator.generate(albumID, album);
+
+                    if (coverPath != null) {
+                        album.setArtworkPath(coverPath);
+                        database.updateAlbumArtwork(albumID, coverPath);
                     }
                 } catch (Exception e) {
                     LOGGER.warn("Failed generating artwork for: {}", album.getName(), e);
                 }
+            }
+
+            Path thumbnailPath = album.getThumbnailPath();
+
+            if (thumbnailPath == null || !Files.exists(thumbnailPath)) {
+                if (coverPath != null && Files.exists(coverPath)) {
+                    try {
+                        thumbnailPath = generator.generateThumbnail(coverPath, albumID);
+
+                        if (thumbnailPath != null) {
+                            album.setThumbnailPath(thumbnailPath);
+                            database.updateAlbumThumbnail(albumID, thumbnailPath);
+                        }
+                    } catch (Exception e) {
+                        LOGGER.warn("Failed to generate thumbnail for album: {}", album.getName(), e);
+                    }
+                }    
+                
             }
 
             for (TrackMetadata track : album.getTracks()) {
