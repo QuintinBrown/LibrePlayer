@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import com.QuintinBrown.LibrePlayer.library.AlbumMetadata;
 import com.QuintinBrown.LibrePlayer.library.TrackMetadata;
+import com.QuintinBrown.LibrePlayer.ui.event.UIEvent;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEventType;
 import com.QuintinBrown.LibrePlayer.ui.theme.ThemeAPI;
 import com.QuintinBrown.LibrePlayer.ui.theme.ThemeManager;
@@ -305,29 +306,28 @@ public class UIManager {
     }
 
     private void setupUIEventListener() {
+        controller.addUIEventListener(this::forwardUIEvent);
+        libraryController.addUIEventListener(this::forwardUIEvent);
+    }
 
-        controller.addUIEventListener(event -> {
-            Platform.runLater(() -> {
-                try {
-                    String eventJson = gson.toJson(event);
+    private void forwardUIEvent(UIEvent event) {
+        Platform.runLater(() -> {
+            try {
+                String eventJson = gson.toJson(event);
 
-                    if (event.getType() != UIEventType.POSITION) {
-                        logger.info("Forwarding UI event to JavaScript: {}", eventJson);
-                    }
-                    webEngine.executeScript(
-                        "window.dispatchEvent(new CustomEvent(" +
-                        "'libreplayer-backend-event', {" +
-                        "detail: " + eventJson +
-                        "}));");
-
-                } catch (Exception e) {
-                    logger.error(
-                        "Failed to forward UI event: {}", event.getType(), e);
+                if (event.getType() != UIEventType.POSITION) {
+                    logger.info("Forwarding UI event to JavaScript: {}", eventJson);
                 }
-            });
 
+                webEngine.executeScript(
+                    "window.dispatchEvent(new CustomEvent(" +
+                    "'libreplayer-backend-event', {" +
+                    "detail: " + eventJson + "}));"
+                );
+            } catch (Exception e) {
+                logger.error("Failed to forward UI event: {}", event.getType(), e);
+            }
         });
-
     }
 
     public WebView getWebView(){return webView;}
