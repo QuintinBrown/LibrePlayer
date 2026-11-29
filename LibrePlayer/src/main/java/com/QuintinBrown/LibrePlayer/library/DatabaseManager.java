@@ -625,9 +625,9 @@ public class DatabaseManager {
 
     public void updateAlbumArtwork(Long albumID, Path coverPath) {
         String update_sql = """
-                UPDATE album
-                SET cover_path = ?
-                WHERE id = ?
+            UPDATE album
+            SET cover_path = ?
+            WHERE id = ?
                 """;
 
         try (PreparedStatement update_stmt = conn.prepareStatement(update_sql)) {
@@ -636,6 +636,22 @@ public class DatabaseManager {
             update_stmt.execute();
         } catch (SQLException e) {
             LOGGER.error("Failed to update cover art for album: {}", albumID, e);
+        }
+    }
+
+    public void updateAlbumThumbnail(Long albumID, Path thumbnailPath) {
+        String update_sql = """
+            UPDATE album
+            SET thumbnail_path = ?
+            WHERE id = ?
+                """;
+        
+        try (PreparedStatement update_stmt = conn.prepareStatement(update_sql)) {
+            update_stmt.setString(1, thumbnailPath.toString());
+            update_stmt.setLong(2, albumID);
+            update_stmt.execute();
+        } catch (SQLException e) {
+            LOGGER.error("Failed to update thumbnail path for album: {}", albumID, e);
         }
     }
 }
