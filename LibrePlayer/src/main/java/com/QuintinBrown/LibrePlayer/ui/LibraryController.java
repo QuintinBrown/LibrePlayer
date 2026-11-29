@@ -90,6 +90,10 @@ public class LibraryController {
             Path coverPath = albumData.getValue().getCoverPath();
             album.addProperty("coverPath", coverPath != null ? coverPath.toAbsolutePath().toUri().toString() : null);
 
+            Path thumbnail = albumData.getValue().getThumbnailPath();
+            String thumbnailPath = thumbnail != null ? thumbnail.toAbsolutePath().toUri().toString() : null;
+            album.addProperty("thumbnailPath", thumbnailPath);
+
             LOGGER.info("Getting track count for album with ID {}", albumData.getKey());
             album.addProperty("trackCount", database.getTrackCount(albumData.getKey()));
             albums.add(album);
@@ -142,7 +146,11 @@ public class LibraryController {
         Path coverPath = album.getCoverPath();
         String artworkPath = coverPath != null ? coverPath.toAbsolutePath().toUri().toString() : null;
 
+        Path thumbnail = album.getThumbnailPath();
+        String thumbnailPath = thumbnail != null ? thumbnail.toAbsolutePath().toUri().toString() : null;
+
         metadata.addProperty("artworkPath", artworkPath);
+        metadata.addProperty("thumbnailPath", thumbnailPath);
 
         metadata.addProperty("duration", track.getLengthSeconds());
 
