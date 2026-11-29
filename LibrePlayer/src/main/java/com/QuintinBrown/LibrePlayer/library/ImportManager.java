@@ -7,11 +7,15 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.QuintinBrown.LibrePlayer.ui.ImportProgressListener;
+
 public class ImportManager {
     private final FileScanner scanner;
     private final MetadataExtractor extractor;
     private final DatabaseManager database;
     private final AlbumArtworkGenerator generator;
+
+    private ImportProgressListener progressListener;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ImportManager.class);
 
@@ -82,20 +86,43 @@ public class ImportManager {
     }
 
     public void importLibrary(Path rootFolder) {
-        LOGGER.info("Starting library import from " + rootFolder);
+        LOGGER.info("Starting library import from {}", rootFolder);
+
+        reportProgress("scan", "Scanning music folders...", 0, 0);
 
         List<AlbumFolder> folders = scanner.scan(rootFolder);
 
-        LOGGER.info("Found " + folders.size() + " albums");
+        int totalAlbums = folders.size();
+        int completedAlbums = 0;
+        int failedAlbums = 0;
+
+        LOGGER.info("Found {} albums", totalAlbums);
+
+        reportProgress("import", "Found " + totalAlbums + "albums. Starting import...", 0, totalAlbums);
 
         for (AlbumFolder folder : folders) {
             try {
                 importAlbum(folder);
+                completedAlbums++;
             } catch (Exception e) {
-                LOGGER.error("Failed importing album " + folder.getFolder() + " " + e);
+                failedAlbums++;
+                LOGGER.error("Failed importing album: {}", folder.getFolder(), e);
             }
+
+            reportProgress("import", "Processing albums: " + completedAlbums + " completed, " + failedAlbums + " failed, "
+                + (completedAlbums + failedAlbums) + " / " + totalAlbums, completedAlbums + failedAlbums, totalAlbums);
         }
 
-        LOGGER.info("Library import finished");
+        reportProgress("completed", "Import finished. " + completedAlbums + " albums imported, " + failedAlbums + " failed.", totalAlbums, totalAlbums);
+
+        LOGGER.info("Library import finished. Successful: {}, Failed: {}", completedAlbums, failedAlbums);
     }
+
+    private void reportProgress(String stage, String message, int current, int total) {
+        if (progressListener != null) {
+            progressListener.onProgress(stage, message, current, total);
+        }
+    }
+
+    public void setProgressListener(ImportProgressListener listener){this.progressListener = listener;}
 }
