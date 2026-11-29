@@ -101,7 +101,7 @@ public class AlbumArtworkGenerator {
 
             graphics.dispose();
 
-            Path thumbnailPath = outputDir.resolve(Long.toString(albumID));
+            Path thumbnailPath = outputDir.resolve(Long.toString(albumID) + ".jpg");
 
             ImageIO.write(thumbnail, "jpg", thumbnailPath.toFile());
 
