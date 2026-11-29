@@ -79,6 +79,8 @@ public class MetadataExtractor {
             albumName = folder.getFolder().getFileName().toString();
         }
 
+        Path thumbnailPath = null;
+
         return new AlbumExtractionMetadata(
                 albumName,
                 folder.getFolder(),
@@ -88,7 +90,8 @@ public class MetadataExtractor {
                 highestDisc,
                 tracks,
                 artists,
-                genres
+                genres,
+                thumbnailPath
         );
     }
 
