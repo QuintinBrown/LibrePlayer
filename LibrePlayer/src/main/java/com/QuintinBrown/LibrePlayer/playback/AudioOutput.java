@@ -20,4 +20,6 @@ public interface AudioOutput {
     void stop();
 
     boolean isOpen();
+
+    void setVolume(float volume);
 }
