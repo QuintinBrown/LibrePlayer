@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 import com.QuintinBrown.LibrePlayer.library.AlbumMetadata;
 import com.QuintinBrown.LibrePlayer.library.TrackMetadata;
+import com.QuintinBrown.LibrePlayer.ui.event.UIEventType;
 import com.QuintinBrown.LibrePlayer.ui.theme.ThemeAPI;
 import com.QuintinBrown.LibrePlayer.ui.theme.ThemeManager;
 import com.google.gson.Gson;
@@ -309,7 +310,10 @@ public class UIManager {
             Platform.runLater(() -> {
                 try {
                     String eventJson = gson.toJson(event);
-                    logger.info("Forwarding UI event to JavaScript: {}", eventJson);
+
+                    if (event.getType() != UIEventType.POSITION) {
+                        logger.info("Forwarding UI event to JavaScript: {}", eventJson);
+                    }
                     webEngine.executeScript(
                         "window.dispatchEvent(new CustomEvent(" +
                         "'libreplayer-backend-event', {" +
