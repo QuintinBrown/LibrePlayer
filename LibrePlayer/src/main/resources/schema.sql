@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS album (
     name TEXT,
     folder_path TEXT UNIQUE,
     cover_path TEXT,
-    thumbnail_cover_path TEXT,
+    thumbnail_path TEXT,
     length INTEGER,
     release_date TEXT, --YYYY-MM-DD
     discs INTEGER,
