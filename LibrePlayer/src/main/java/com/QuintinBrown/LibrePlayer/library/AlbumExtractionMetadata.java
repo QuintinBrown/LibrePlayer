@@ -7,6 +7,7 @@ public class AlbumExtractionMetadata {
     private final String name;
     private final Path folderPath;
     private Path coverPath;
+    private Path thumbnailPath;
     private final String releaseDate;
     private final int lengthSeconds;
     private final int discCount;
@@ -24,11 +25,13 @@ public class AlbumExtractionMetadata {
             int discCount,
             List<TrackMetadata> tracks,
             List<String> albumArtists,
-            List<String> genres) {
+            List<String> genres,
+            Path thumbnailPath) {
 
         this.name = name;
         this.folderPath = folderPath;
         this.coverPath = coverPath;
+        this.thumbnailPath = thumbnailPath;
         this.releaseDate = releaseDate;
         this.lengthSeconds = lengthSeconds;
         this.discCount = discCount;
@@ -40,6 +43,7 @@ public class AlbumExtractionMetadata {
     public String getName(){return name;}
     public Path getFolderPath(){return folderPath;}
     public Path getCoverPath(){return coverPath;}
+    public Path getThumbnailPath(){return thumbnailPath;}
     public String getReleaseDate(){return releaseDate;}
     public int getLengthSeconds(){return lengthSeconds;}
     public int getDiscCount(){return discCount;}
@@ -48,4 +52,5 @@ public class AlbumExtractionMetadata {
     public List<String> getGenres(){return genres;}
 
     public void setArtworkPath(Path path){this.coverPath = path;}
+    public void setThumbnailPath(Path path){this.thumbnailPath = path;}
 }
