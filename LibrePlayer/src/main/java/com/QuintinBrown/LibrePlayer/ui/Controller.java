@@ -273,6 +273,11 @@ public class Controller {
         }
     }
 
+    public void setVolume(float volume) {
+        PLAYER.setVolume(volume);
+        logger.info("Set volume to: {}", volume);
+    }
+
     public Duration getPosition(){return PLAYER.getPosition();}
 
     public List<Long> getPlaybackQueue(){return playbackQueue.getQueue();}

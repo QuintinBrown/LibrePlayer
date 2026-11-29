@@ -259,6 +259,10 @@ public class Player implements AutoCloseable {
         LOGGER.info("Seek to: {}", position);
     }
 
+    public void setVolume(float volume) {
+        output.setVolume(volume);
+    }
+
     public Duration getPosition() {return decoder.getCurrentTime();}
 
     public PlaybackState getState() {return state;}
