@@ -46,6 +46,11 @@ public class PlayerAPI {
         logger.info("PlayerAPI: togglePlayPause called");
         controller.togglePlayPause();
     }
+
+    public void setVolume(float volume) {
+        logger.info("PlayerAPI: setVolume called");
+        controller.setVolume(volume);
+    }
     
     // Playback information
 
