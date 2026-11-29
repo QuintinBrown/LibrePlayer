@@ -12,7 +12,7 @@ public class AlbumMetadata {
     private final int discCount;
     private final List<String> albumArtists;
     private final List<String> genres;
-
+    private final Path thumbnailPath;
     private final List<Long> tracks;
 
     public AlbumMetadata(
@@ -24,7 +24,8 @@ public class AlbumMetadata {
             int discCount,
             List<Long> tracks,
             List<String> albumArtists,
-            List<String> genres) {
+            List<String> genres,
+            Path thumbnailPath) {
 
         this.name = name;
         this.folderPath = folderPath;
@@ -35,11 +36,13 @@ public class AlbumMetadata {
         this.tracks = List.copyOf(tracks);
         this.albumArtists = List.copyOf(albumArtists);
         this.genres = genres == null ? List.of() : List.copyOf(genres);
+        this.thumbnailPath = thumbnailPath;
     }
 
     public String getName(){return name;}
     public Path getFolderPath(){return folderPath;}
     public Path getCoverPath(){return coverPath;}
+    public Path getThumbnailPath(){return thumbnailPath;}
     public String getReleaseDate(){return releaseDate;}
     public int getLengthSeconds(){return lengthSeconds;}
     public int getDiscCount(){return discCount;}
