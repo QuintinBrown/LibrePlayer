@@ -18,6 +18,7 @@ public class AppDirectories {
     private static final Path DATABASE = ROOT.resolve("database");
     private static final Path IMAGES = ROOT.resolve("images");
     private static final Path ALBUM_COVERS = IMAGES.resolve("album_covers");
+    private static final Path ALBUM_THUMBNAILS = IMAGES.resolve("album_thumbnails");
 
     private static Path getApplicationDirectory() {
 
@@ -64,6 +65,7 @@ public class AppDirectories {
         Files.createDirectories(ROOT.resolve("database"));
         Files.createDirectories(ROOT.resolve("images"));
         Files.createDirectories(IMAGES.resolve("album_covers"));
+        Files.createDirectories(IMAGES.resolve("album_thumbnails"));
         logger.info("Finished creating directories");
     }
 
@@ -76,4 +78,6 @@ public class AppDirectories {
     public static Path imagesDir() {return IMAGES;}
 
     public static Path coversDir() {return ALBUM_COVERS;}
+
+    public static Path thumbnailsDir() {return ALBUM_THUMBNAILS;}
 }
