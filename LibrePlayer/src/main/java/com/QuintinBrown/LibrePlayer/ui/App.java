@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class App extends Application {
@@ -34,6 +35,8 @@ public class App extends Application {
             controller = new Controller();
 
             uiManager = new UIManager(stage, controller);
+
+            stage.getIcons().add(new Image(getClass().getResourceAsStream("/logo.png")));
 
             Scene scene = new Scene(
                 uiManager.getWebView(),
