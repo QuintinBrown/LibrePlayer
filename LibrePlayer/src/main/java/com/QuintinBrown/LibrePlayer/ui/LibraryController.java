@@ -3,6 +3,7 @@ package com.QuintinBrown.LibrePlayer.ui;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -11,9 +12,13 @@ import com.QuintinBrown.LibrePlayer.library.AlbumMetadata;
 import com.QuintinBrown.LibrePlayer.library.DatabaseManager;
 import com.QuintinBrown.LibrePlayer.library.ImportManager;
 import com.QuintinBrown.LibrePlayer.library.TrackMetadata;
+import com.QuintinBrown.LibrePlayer.ui.event.UIEvent;
+import com.QuintinBrown.LibrePlayer.ui.event.UIEventListener;
+import com.QuintinBrown.LibrePlayer.ui.event.UIEventType;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.Window;
@@ -24,12 +29,26 @@ public class LibraryController {
     private final Window owner;
     private final DatabaseManager database;
 
+    private final CopyOnWriteArrayList<UIEventListener> uiEventListeners = new CopyOnWriteArrayList<>();
+
     private static final Logger LOGGER = LoggerFactory.getLogger(LibraryController.class);
     
     public LibraryController(Window owner, DatabaseManager database) {
         this.database = database;
         this.importManager = new ImportManager(database);
         this.owner = owner;
+
+        importManager.setProgressListener((stage, message, current, total) -> {
+            double progress = total > 0 ? (double) current / total : -1;
+            notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
+                    "operation", "import",
+                    "stage", stage,
+                    "message", message,
+                    "current", current,
+                    "total", total,
+                    "progress", progress
+                ));
+        });
     }
 
     public void chooseMusicFolder() {
@@ -60,11 +79,24 @@ public class LibraryController {
             @Override
             protected void succeeded() {
                 LOGGER.info("Music library import completed");
+                notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
+                    "operation", "import",
+                    "stage", "completed",
+                    "message", "Library import completed",
+                    "progress", 1.0
+                ));
             }
 
             @Override 
             protected void failed() {
                 LOGGER.error("Music library import failed", getException());
+
+                notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
+                    "operation", "import",
+                    "stage", "failed",
+                    "message", "Library import failed",
+                    "progress", -1.0
+                ));
             }
         };
 
@@ -159,5 +191,33 @@ public class LibraryController {
 
     public void reconnectDB() {
         database.openConnection();
+    }
+
+    private void notifyUI(UIEventType type, Object data) {
+        Runnable dispatch = () -> {
+            UIEvent event = new UIEvent(type, data);
+
+            for (UIEventListener listener : uiEventListeners) {
+                try {
+                    listener.onUIEvent(event);
+                } catch (Exception e) {
+                    LOGGER.error("Failed to notify UI listener for: {}", type, e);
+                }
+            }
+        };
+
+        if (Platform.isFxApplicationThread()) {
+            dispatch.run(); 
+        } else {
+            Platform.runLater(dispatch);
+        }
+    }
+
+    public void addUIEventListener(UIEventListener listener) {
+        uiEventListeners.addIfAbsent(listener);
+    }
+
+    public void removeUIEventListener(UIEventListener listener) {
+        uiEventListeners.remove(listener);
     }
 }
