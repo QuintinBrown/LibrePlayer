@@ -275,6 +275,7 @@ public class Controller {
 
     public void setVolume(float volume) {
         PLAYER.setVolume(volume);
+        notifyUI(UIEventType.VOLUME_CHANGED, volume);
         logger.info("Set volume to: {}", volume);
     }
 
