@@ -1,8 +1,14 @@
 package com.QuintinBrown.LibrePlayer.library;
 
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+
+import javax.imageio.ImageIO;
 
 import org.jaudiotagger.audio.AudioFile;
 import org.jaudiotagger.audio.AudioFileIO;
@@ -55,6 +61,54 @@ public class AlbumArtworkGenerator {
             return null;
 
         } catch (Exception e) {
+            return null;
+        }
+    }
+
+    public Path generateThumbnail(Path coverPath, Long albumID) {
+        Path outputDir = AppDirectories.thumbnailsDir();
+
+        if (coverPath == null || !Files.exists(coverPath)) {
+            return null;
+        }
+
+        try {
+
+            BufferedImage original = ImageIO.read(coverPath.toFile());
+
+            if (original == null) {
+                return null;
+            }
+
+            int cropSize = Math.min(original.getWidth(), original.getHeight());
+
+            int x = (original.getWidth() - cropSize) / 2;
+            int y = (original.getHeight() - cropSize) / 2;
+
+            BufferedImage cropped = original.getSubimage(x, y, cropSize, cropSize);
+
+            int thumbnailSize = 300;
+
+            BufferedImage thumbnail = new BufferedImage(thumbnailSize, thumbnailSize, BufferedImage.TYPE_INT_RGB);
+
+            Graphics2D graphics = thumbnail.createGraphics();
+
+            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+
+            graphics.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+
+            graphics.drawImage(cropped, 0, 0, thumbnailSize, thumbnailSize, null);
+
+            graphics.dispose();
+
+            Path thumbnailPath = outputDir.resolve(Long.toString(albumID));
+
+            ImageIO.write(thumbnail, "jpg", thumbnailPath.toFile());
+
+            return thumbnailPath;
+
+        } catch (IOException e) {
+
             return null;
         }
     }
