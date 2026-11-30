@@ -27,9 +27,7 @@ public class PlaybackQueue {
     }
 
     public void addTracks(List<Long> trackIDs) {
-        for (Long trackID : trackIDs) {
-            queue.add(trackID);
-        }
+        queue.addAll(trackIDs);
     }
 
     public void insertNext(Long trackID) {
