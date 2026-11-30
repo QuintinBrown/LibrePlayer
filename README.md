@@ -1,6 +1,6 @@
 # LibrePlayer
-FOSS music player.  
-Can scan a folder then extract metadata and add to a sqlite database.  
+Gapless FOSS music player written in Java.  
+Can scan a specified folder then extract album and track metadata then add the metadata to a sqlite database.  
 Runs only in portable mode at the moment.  
 Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 
