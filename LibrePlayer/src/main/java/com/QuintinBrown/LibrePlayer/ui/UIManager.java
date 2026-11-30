@@ -38,7 +38,6 @@ public class UIManager {
     public UIManager(Stage stage, Controller controller) {
 
         this.webView = new WebView();
-        webView.setContextMenuEnabled(false);
         this.webEngine = webView.getEngine();
 
         this.controller = controller;
