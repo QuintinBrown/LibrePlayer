@@ -150,7 +150,7 @@ public class PlayerAPI {
     }
 
     public void addAlbumToQueue(String albumID) {
-        controller.addTrackToQueue(Long.parseLong(albumID));
+        controller.addAlbumToQueue(Long.parseLong(albumID));
     }
 
     public void seek(Double positionSeconds) {
