@@ -284,6 +284,43 @@ public class Controller {
         logger.info("Set volume to: {}", volume);
     }
 
+    public void playTrackNext(long trackID) {
+        playbackQueue.insertNext(trackID);
+        notifyQueueChanged();
+        notifyPlaybackState();
+    }
+
+    public void addTrackToQueue(long trackID) {
+        playbackQueue.addTrack(trackID);
+        notifyQueueChanged();
+        notifyPlaybackState();
+    }
+
+    public void playAlbumNext(long albumID) {
+        AlbumMetadata album = database.getAlbum(albumID);
+        List<Long> tracks = album.getTracks();
+        int currentIndex = playbackQueue.getCurrentIndex();
+        int counter = currentIndex + 1;
+
+        for (Long trackID : tracks) {
+            playbackQueue.insertTrackAt(trackID, counter);
+            counter++;
+        }
+
+        notifyQueueChanged();
+        notifyPlaybackState();
+    }
+
+    public void addAlbumToQueue(long albumID) {
+        AlbumMetadata album = database.getAlbum(albumID);
+        List<Long> tracks = album.getTracks();
+
+        playbackQueue.addTracks(tracks);
+
+        notifyQueueChanged();
+        notifyPlaybackState();
+    }
+
     public Duration getPosition(){return PLAYER.getPosition();}
 
     public List<Long> getPlaybackQueue(){return playbackQueue.getQueue();}

@@ -137,6 +137,22 @@ public class PlayerAPI {
         logger.info("playerAPI: playing queued track at index {}", index);
     }
 
+    public void playTrackNext(String trackID) {
+        controller.playTrackNext(Long.parseLong(trackID));
+    }
+
+    public void addTrackToQueue(String trackID) {
+        controller.addTrackToQueue(Long.parseLong(trackID));
+    }
+
+    public void playAlbumNext(String albumID) {
+        controller.playAlbumNext(Long.parseLong(albumID));
+    }
+
+    public void addAlbumToQueue(String albumID) {
+        controller.addTrackToQueue(Long.parseLong(albumID));
+    }
+
     public void seek(Double positionSeconds) {
         Duration seekTime = Duration.ofMillis((long) (positionSeconds * 1000));
         logger.info("playerAPI: seek called");
