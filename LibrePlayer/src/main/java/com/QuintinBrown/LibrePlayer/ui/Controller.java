@@ -72,11 +72,16 @@ public class Controller {
     }
 
     public void playTrack(long trackID) {
+        playbackQueue.clearQueue();
+        playbackQueue.addTrack(trackID);
+        playbackQueue.setCurrentTrack(trackID);
         currentTrackID = trackID;
+
         PLAYER.open(trackID);
         PLAYER.play();
 
         notifyTrackChanged(trackID);
+        notifyQueueChanged();
         notifyPlaybackState();
     }
 
