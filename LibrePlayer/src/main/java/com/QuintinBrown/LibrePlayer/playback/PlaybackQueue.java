@@ -151,6 +151,14 @@ public class PlaybackQueue {
         LOGGER.info("Current track ID: {}", currentTrackID);
     }
 
+    public void insertTrackAt(long trackID, int index) {
+        if (index <= currentIndex) {
+            return;
+        }
+        
+        queue.add(index, trackID);
+    }
+
     private void updateCurrentTrack() {
 
         if (currentIndex >= 0 && currentIndex < queue.size()) {
@@ -162,7 +170,7 @@ public class PlaybackQueue {
 
     public long getNextTrack(){return nextTrackID;}
     public long getCurrentTrack(){return currentTrackID;}
-    public long getCurrentIndex(){return currentIndex;}
+    public int getCurrentIndex(){return currentIndex;}
     public List<Long> getQueue() {return new ArrayList<>(queue);}
     public int getQueueSize(){return queue.size();}
     public long getPreviousTrack(){return previousTrackID;}
