@@ -1,8 +1,6 @@
 # LibrePlayer
 FOSS music player.  
 Can scan a folder then extract metadata and add to a sqlite database.  
-UI is controlled via JavaFX webview using locally hosted html, css, and js files.  
-Repo for themes in progress.  
 Runs only in portable mode at the moment.  
 Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 
@@ -12,9 +10,21 @@ Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 
 ### Installation
 1. Download the latest .rar file in the releases section.
-2. Extract to the drive of your choice.
+2. Extract to the drive or folder of your choice.
 3. Run the executable.
 4. Click the cogwheel in the top right to import a folder containing your music, you can specify multiple folders by doing this another time.
+
+<!-- THEMING -->
+## Theming  
+
+Multiple themes including a repo are in progress.  
+Themes are made via html, css, and js files and are displayed via JavaFX WebView.  
+Documentation for the APIs of the application that themes can use is currently in the works.  
+This is the present default theme. The default theme will update features based on release features.  
+The next release will contain multiple themes as well as the ability to change between theme.  
+This is the current default theme:  
+<img width="1008" height="749" alt="image" src="https://github.com/user-attachments/assets/00ca10e8-7c3f-473d-be29-e5137cee1975" />
+
 
 <!-- LICENSE -->
 ## License
