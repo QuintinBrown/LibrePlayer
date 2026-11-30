@@ -9,9 +9,9 @@ Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 ## Getting Started
 
 ### Installation
-1. Download the latest .rar file in the releases section.
+1. Download the latest compressed file in the releases section (rar for Windows, tar for Linux).  
 2. Extract to the drive or folder of your choice.
-3. Run the executable.
+3. Run the executable (LibrePlayer.exe for Windows, bin/LibrePlayer for Linux).
 4. Click the cogwheel in the top right to import a folder containing your music, you can specify multiple folders by doing this another time.
 
 <!-- THEMING -->
