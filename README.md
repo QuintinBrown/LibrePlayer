@@ -1,5 +1,6 @@
 # LibrePlayer
 Gapless FOSS music player written in Java.  
+Runs on both Windows and Linux.  
 Can scan a specified folder then extract album and track metadata then add the metadata to a sqlite database.  
 Runs only in portable mode at the moment.  
 Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
