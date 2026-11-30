@@ -40,8 +40,8 @@ public class App extends Application {
 
             Scene scene = new Scene(
                 uiManager.getWebView(),
-                1000,
-                700
+                1280,
+                720
             );
 
             stage.setScene(scene);
