@@ -24,7 +24,8 @@ Documentation for the APIs of the application that themes can use is currently i
 This is the present default theme. The default theme will update features based on release features.  
 The next release will contain multiple themes as well as the ability to change between theme.  
 This is the current default theme:  
-<img width="1286" height="764" alt="image" src="https://github.com/user-attachments/assets/65bec5ba-8806-4f65-b0fb-04602a095a32" />
+<img width="1286" height="764" alt="image" src="https://github.com/user-attachments/assets/8f218c8c-9825-4f2a-bfbc-56aee3fd002f" />
+
 
 
 
