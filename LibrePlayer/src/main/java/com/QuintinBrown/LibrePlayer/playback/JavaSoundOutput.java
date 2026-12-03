@@ -15,6 +15,7 @@ public class JavaSoundOutput implements AudioOutput {
 
     private SourceDataLine line;
     private boolean paused;
+    private float volume = 1.0f;
 
     @Override
     public void open(AudioFormat format) {
@@ -111,6 +112,13 @@ public class JavaSoundOutput implements AudioOutput {
 
     @Override 
     public void setVolume(float volume) {
+        this.volume = Math.max(0.0f, Math.min(1.0f, volume));
+
+        applyVolume();
+    }
+
+    private void applyVolume() {
+
         if (line == null || !line.isOpen()) {
             return;
         }
@@ -118,8 +126,6 @@ public class JavaSoundOutput implements AudioOutput {
         FloatControl gainControl = (FloatControl) line.getControl(FloatControl.Type.MASTER_GAIN);
 
         float dB;
-
-        // Non-linear volume scaling
 
         if (volume == 0.0f) {
             dB = gainControl.getMinimum();
