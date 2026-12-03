@@ -21,6 +21,13 @@ public class JavaSoundOutput implements AudioOutput {
     public void open(AudioFormat format) {
 
         try {
+            // Release the previous audio line
+            if (line != null) {
+                line.stop();
+                line.flush();
+                line.close();
+                line = null;
+            }
             DataLine.Info info = new DataLine.Info(SourceDataLine.class, format);
             line = (SourceDataLine) AudioSystem.getLine(info);
 
