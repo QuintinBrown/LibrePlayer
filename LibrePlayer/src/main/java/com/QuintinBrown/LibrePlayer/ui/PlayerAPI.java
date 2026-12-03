@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 
 import com.QuintinBrown.LibrePlayer.playback.PlaybackState;
 import com.QuintinBrown.LibrePlayer.playback.Player;
+import com.QuintinBrown.LibrePlayer.playback.RepeatMode;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -160,7 +161,11 @@ public class PlayerAPI {
         logger.info("playerAPI: skipped to: {} seconds", positionSeconds);
     }
 
-    public Duration getPosition() {
-        return controller.getPosition();
+    public void cycleRepeatMode() {
+        controller.cycleRepeatMode();
     }
+
+    public RepeatMode getRepeatMode() {return controller.getRepeatMode();}
+
+    public Duration getPosition() {return controller.getPosition();}
 }

@@ -17,6 +17,7 @@ import com.QuintinBrown.LibrePlayer.library.TrackMetadata;
 import com.QuintinBrown.LibrePlayer.playback.PlaybackQueue;
 import com.QuintinBrown.LibrePlayer.playback.PlaybackState;
 import com.QuintinBrown.LibrePlayer.playback.Player;
+import com.QuintinBrown.LibrePlayer.playback.RepeatMode;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEvent;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEventListener;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEventType;
@@ -31,6 +32,8 @@ public class Controller {
     private final Logger logger = LoggerFactory.getLogger(Controller.class);
     private PlaybackListener playbackListener;
     private Long currentTrackID;
+
+    private RepeatMode repeatMode = RepeatMode.NONE;
 
     private final CopyOnWriteArrayList<UIEventListener> uiEventListeners = new CopyOnWriteArrayList<>();
 
@@ -86,20 +89,46 @@ public class Controller {
     }
 
     public void playNextTrack() {
+        Long trackID = null;
 
-        Long trackID = playbackQueue.next();
+        switch (repeatMode) {
+            case RepeatMode.REPEAT_ONE -> {
+                trackID = currentTrackID;
+            }
+
+            case RepeatMode.REPEAT_ALL -> {
+                // Try the next track normally
+                trackID = playbackQueue.next();
+
+                // If we've reached the end, return to the beginning
+                if (trackID == null) {
+                    List<Long> queue = playbackQueue.getQueue();
+
+                    if (!queue.isEmpty()) {
+                        playbackQueue.setCurrentTrack(queue.get(0));
+                        trackID = queue.get(0);
+                    }
+                }
+            }
+
+            case RepeatMode.NONE -> {
+                trackID = playbackQueue.next();
+            }
+        }
 
         if (trackID == null) {
             currentTrackID = null;
             PLAYER.stop();
+
             notifyUI(UIEventType.TRACK_CHANGED, null);
             notifyQueueChanged();
             notifyPlaybackState();
+
             return;
         }
 
         currentTrackID = trackID;
-        
+
         PLAYER.open(trackID);
         PLAYER.play();
 
@@ -319,6 +348,20 @@ public class Controller {
 
         notifyQueueChanged();
         notifyPlaybackState();
+    }
+
+    public void cycleRepeatMode() {
+        repeatMode = switch (repeatMode) {
+            case NONE -> RepeatMode.REPEAT_ALL;
+            case REPEAT_ALL -> RepeatMode.REPEAT_ONE;
+            case REPEAT_ONE -> RepeatMode.NONE;
+        };
+
+        notifyUI(UIEventType.REPEAT_MODE_CHANGED, repeatMode);
+    }
+
+    public RepeatMode getRepeatMode() {
+        return repeatMode;
     }
 
     public Duration getPosition(){return PLAYER.getPosition();}
