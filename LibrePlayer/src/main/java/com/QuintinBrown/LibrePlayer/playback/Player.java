@@ -3,6 +3,8 @@ package com.QuintinBrown.LibrePlayer.playback;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.Objects;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.bytedeco.ffmpeg.global.avformat;
@@ -29,6 +31,10 @@ public class Player implements AutoCloseable {
     private volatile boolean running;
     private volatile boolean paused;
     private volatile boolean closed;
+
+    private RepeatMode repeatMode = RepeatMode.NONE;
+
+    private final ExecutorService completeExecutor = Executors.newSingleThreadExecutor();
 
     private Runnable onTrackFinish;
 
@@ -90,12 +96,16 @@ public class Player implements AutoCloseable {
             
             LOGGER.info("Playback thread terminated");
 
-            if (completedNaturally && onTrackFinish != null) {
-                try {
-                    onTrackFinish.run();
-                } catch (Exception e) {
-                    LOGGER.error("Error handling track completion", e);
-                }
+            if (completedNaturally && !closed) {
+                completeExecutor.execute(() -> {
+                    if (onTrackFinish != null) {
+                        try {
+                            onTrackFinish.run();
+                        } catch (Exception e) {
+                            LOGGER.error("Error handling track completion", e);
+                        }
+                    }
+                });
             }
         }
     }
@@ -209,6 +219,7 @@ public class Player implements AutoCloseable {
         playbackThread = null;
         state = PlaybackState.STOPPED;
         closed = true;
+        completeExecutor.close();
 
         LOGGER.info("Player closed");
     }
@@ -263,7 +274,13 @@ public class Player implements AutoCloseable {
         output.setVolume(volume);
     }
 
+    public void setRepeatMode(RepeatMode mode) {
+        this.repeatMode = mode;
+    }
+
     public Duration getPosition() {return decoder.getCurrentTime();}
 
     public PlaybackState getState() {return state;}
+
+    public RepeatMode getRepeatMode() {return repeatMode;}
 }
