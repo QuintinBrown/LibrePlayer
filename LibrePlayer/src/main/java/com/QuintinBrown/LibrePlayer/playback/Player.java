@@ -32,11 +32,11 @@ public class Player implements AutoCloseable {
     private volatile boolean paused;
     private volatile boolean closed;
 
-    private RepeatMode repeatMode = RepeatMode.NONE;
+    private volatile RepeatMode repeatMode = RepeatMode.NONE;
 
     private final ExecutorService completeExecutor = Executors.newSingleThreadExecutor();
 
-    private Runnable onTrackFinish;
+    private volatile Runnable onTrackFinish;
 
     private final AtomicReference<Duration> pendingSeek = new AtomicReference<>();
 
@@ -275,7 +275,7 @@ public class Player implements AutoCloseable {
     }
 
     public void setRepeatMode(RepeatMode mode) {
-        this.repeatMode = mode;
+        this.repeatMode = Objects.requireNonNull(mode);
     }
 
     public Duration getPosition() {return decoder.getCurrentTime();}
