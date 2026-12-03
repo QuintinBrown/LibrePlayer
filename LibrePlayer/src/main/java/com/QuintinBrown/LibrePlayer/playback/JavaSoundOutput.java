@@ -25,6 +25,7 @@ public class JavaSoundOutput implements AudioOutput {
             line = (SourceDataLine) AudioSystem.getLine(info);
 
             line.open(format);
+            applyVolume();
             LOGGER.info("Dataline opened");
 
         } catch (LineUnavailableException e) {
@@ -123,11 +124,16 @@ public class JavaSoundOutput implements AudioOutput {
             return;
         }
 
+        if (!line.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+            LOGGER.warn("MASTER_GAIN control is not supported");
+            return;
+        }
+
         FloatControl gainControl = (FloatControl) line.getControl(FloatControl.Type.MASTER_GAIN);
 
         float dB;
 
-        if (volume == 0.0f) {
+        if (volume <= 0.0001f) {
             dB = gainControl.getMinimum();
         } else {
             dB = (float) (20.0 * Math.log10(volume));
