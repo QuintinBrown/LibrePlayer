@@ -36,6 +36,8 @@ public class Player implements AutoCloseable {
 
     private volatile Runnable onTrackFinish;
 
+    private volatile float volume = 1.0f;
+
     private final AtomicReference<Duration> pendingSeek = new AtomicReference<>();
 
     public Player(DatabaseManager manager) {
@@ -116,6 +118,8 @@ public class Player implements AutoCloseable {
         decoder.open(source);
 
         output.open(decoder.getOutputFormat());
+
+        output.setVolume(volume);
 
         LOGGER.info("Opened file at: {}", source);
     }
@@ -269,7 +273,8 @@ public class Player implements AutoCloseable {
     }
 
     public void setVolume(float volume) {
-        output.setVolume(volume);
+        this.volume = Math.max(0.0f, Math.min(1.0f, volume));
+        output.setVolume(this.volume);
     }
 
     public Duration getPosition() {return decoder.getCurrentTime();}
