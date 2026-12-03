@@ -8,5 +8,6 @@ public enum UIEventType {
     VOLUME_CHANGED,
     SEEK,
     POSITION,
-    LIBRARY_PROGRESS
+    LIBRARY_PROGRESS,
+    REPEAT_MODE_CHANGED
 }
