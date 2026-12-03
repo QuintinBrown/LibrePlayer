@@ -32,8 +32,6 @@ public class Player implements AutoCloseable {
     private volatile boolean paused;
     private volatile boolean closed;
 
-    private volatile RepeatMode repeatMode = RepeatMode.NONE;
-
     private final ExecutorService completeExecutor = Executors.newSingleThreadExecutor();
 
     private volatile Runnable onTrackFinish;
@@ -274,13 +272,8 @@ public class Player implements AutoCloseable {
         output.setVolume(volume);
     }
 
-    public void setRepeatMode(RepeatMode mode) {
-        this.repeatMode = Objects.requireNonNull(mode);
-    }
-
     public Duration getPosition() {return decoder.getCurrentTime();}
 
     public PlaybackState getState() {return state;}
 
-    public RepeatMode getRepeatMode() {return repeatMode;}
 }
