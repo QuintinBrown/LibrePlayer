@@ -243,6 +243,7 @@ public class Controller {
 
     public void emptyQueue() {
         playbackQueue.clearQueue();
+        PLAYER.stop();
         currentTrackID = null;
 
         notifyQueueChanged();
