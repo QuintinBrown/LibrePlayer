@@ -62,6 +62,13 @@ public class LibraryController {
 
         if (selectedFolder == null) {
             LOGGER.info("No folder selected");
+
+            notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
+                "operation", "import",
+                "stage", "cancelled",
+                "message", "import canceled",
+                "progress", -1.0
+            ));
             return;
         }
 
