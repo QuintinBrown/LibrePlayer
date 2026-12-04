@@ -181,7 +181,7 @@ public class Controller {
 
         notifyTrackChanged(trackID);
         notifyQueueChanged();
-        playNextTrack();
+        notifyPlaybackState();
     }
 
     public void togglePlayPause() {
