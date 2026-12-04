@@ -2,6 +2,7 @@ package com.QuintinBrown.LibrePlayer.ui;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -124,7 +125,14 @@ public class LibraryController {
             album.addProperty("id", albumData.getKey());
             album.addProperty("title", albumData.getValue().getName());
             album.addProperty("releaseDate", albumData.getValue().getReleaseDate());
-            album.addProperty("artists", albumData.getValue().getAlbumArtists().toString());
+            JsonArray artists = new JsonArray();
+            List<String> artistList = albumData.getValue().getAlbumArtists();
+            if (artistList != null) {
+                for (String artist : artistList) {
+                    artists.add(artist != null ? artist : "Unknown Artist");
+                }
+            }
+            album.add("artists", artists);
 
             Path coverPath = albumData.getValue().getCoverPath();
             album.addProperty("coverPath", coverPath != null ? coverPath.toAbsolutePath().toUri().toString() : null);
@@ -148,13 +156,21 @@ public class LibraryController {
     public String getAlbumTracks(long albumID) {
         Map<Long, TrackMetadata> trackMetadataList = database.getTracksFromAlbum(albumID);
         JsonArray tracks = new JsonArray();
+        
 
         for (Map.Entry<Long, TrackMetadata> trackData : trackMetadataList.entrySet()) {
             JsonObject track = new JsonObject();
             track.addProperty("id", trackData.getKey());
             track.addProperty("title", trackData.getValue().getTitle());
-            track.addProperty("artists", trackData.getValue().getArtists().toString());
-            track.addProperty("trackNumber", trackData.getValue().getTrackNumber());
+
+            JsonArray artists = new JsonArray();
+            List<String> artistList = trackData.getValue().getArtists();
+            if (artistList != null) {
+                for (String artist : artistList) {
+                    artists.add(artist != null ? artist : "Unknown Artist");
+                }
+            }
+            track.add("artists", artists);
             track.addProperty("duration", trackData.getValue().getLengthSeconds());
             track.addProperty("discNumber", trackData.getValue().getDiscNumber());
             tracks.add(track);
@@ -177,11 +193,18 @@ public class LibraryController {
 
         metadata.addProperty("id", String.valueOf(trackID));
         metadata.addProperty("title", track.getTitle());
-        metadata.addProperty("artist", String.join(", ", track.getArtists()));
+        JsonArray artists = new JsonArray();
+        List<String> artistList = album.getAlbumArtists();
+        if (artistList != null) {
+            for (String artist : artistList) {
+                artists.add(artist != null ? artist : "Unknown Artist");
+            }
+        }
+        metadata.add("artists", artists);
 
-        metadata.addProperty("album", album != null ? album.getName() : "Unknown Album");
+        metadata.addProperty("album", album.getName() != null ? album.getName() : "Unknown Album");
 
-        metadata.addProperty("releaseDate",album != null ? album.getReleaseDate() : "");
+        metadata.addProperty("releaseDate",album.getReleaseDate() != null ? album.getReleaseDate() : "");
 
         metadata.addProperty("discNumber", track.getDiscNumber());
 
