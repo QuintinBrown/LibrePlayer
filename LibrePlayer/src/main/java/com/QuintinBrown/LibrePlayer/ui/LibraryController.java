@@ -170,6 +170,7 @@ public class LibraryController {
                     artists.add(artist != null ? artist : "Unknown Artist");
                 }
             }
+            track.addProperty("trackNumber", trackData.getValue().getTrackNumber());
             track.add("artists", artists);
             track.addProperty("duration", trackData.getValue().getLengthSeconds());
             track.addProperty("discNumber", trackData.getValue().getDiscNumber());
@@ -194,7 +195,7 @@ public class LibraryController {
         metadata.addProperty("id", String.valueOf(trackID));
         metadata.addProperty("title", track.getTitle());
         JsonArray artists = new JsonArray();
-        List<String> artistList = album.getAlbumArtists();
+        List<String> artistList = track.getArtists();
         if (artistList != null) {
             for (String artist : artistList) {
                 artists.add(artist != null ? artist : "Unknown Artist");
