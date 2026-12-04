@@ -170,6 +170,8 @@ public class Controller {
 
         playbackQueue.setQueue(album.getTracks());
 
+        playbackQueue.skipToIndex(0);
+
         Long trackID = playbackQueue.getCurrentTrack();
 
         currentTrackID = trackID;
