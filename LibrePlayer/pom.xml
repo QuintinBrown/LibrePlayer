@@ -5,7 +5,7 @@
   <groupId>com.QuintinBrown.LibrePlayer</groupId>
   <artifactId>LibrePlayer</artifactId>
   <packaging>jar</packaging>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>1.2.0</version>
   <name>LibrePlayer</name>
 
   <properties>
