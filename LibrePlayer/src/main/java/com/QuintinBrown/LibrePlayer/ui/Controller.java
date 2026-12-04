@@ -360,6 +360,16 @@ public class Controller {
         notifyUI(UIEventType.REPEAT_MODE_CHANGED, repeatMode);
     }
 
+    public void setRepeatMode(int mode) {
+        repeatMode = switch (mode) {
+            case 1 -> RepeatMode.REPEAT_ONE;
+            case 2 -> RepeatMode.REPEAT_ALL;
+            default -> RepeatMode.NONE;
+        };
+
+        notifyUI(UIEventType.REPEAT_MODE_CHANGED, repeatMode);
+    }
+
     public RepeatMode getRepeatMode() {
         return repeatMode;
     }

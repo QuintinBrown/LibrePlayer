@@ -165,6 +165,10 @@ public class PlayerAPI {
         controller.cycleRepeatMode();
     }
 
+    public void setRepeatMode(int repeatMode) {
+        controller.setRepeatMode(repeatMode);
+    }
+
     public RepeatMode getRepeatMode() {return controller.getRepeatMode();}
 
     public Duration getPosition() {return controller.getPosition();}
