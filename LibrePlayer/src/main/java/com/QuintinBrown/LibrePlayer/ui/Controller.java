@@ -170,8 +170,15 @@ public class Controller {
 
         playbackQueue.setQueue(album.getTracks());
 
-        notifyQueueChanged();
+        Long trackID = playbackQueue.getCurrentTrack();
 
+        currentTrackID = trackID;
+
+        PLAYER.open(trackID);
+        PLAYER.play();
+
+        notifyTrackChanged(trackID);
+        notifyQueueChanged();
         playNextTrack();
     }
 
