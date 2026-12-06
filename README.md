@@ -16,7 +16,7 @@ Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 4. Click the cogwheel in the top right to import a folder containing your music, you can specify multiple folders by doing this another time.  
 
 
-**Sub-folders should contain no other folders inside them i.e. scanning the Music folder in `Music/Artist - Album` works, but `Music/Artist/Album` doesn't.**  
+**Sub-folders should contain no other folders inside them, i.e. scanning the Music folder in `Music/Artist - Album` works, but `Music/Artist/Album` doesn't. In this scenario, you would need to scan the Artist folders individually.**  
 
 <!-- THEMING -->
 ## Theming  
