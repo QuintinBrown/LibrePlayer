@@ -688,4 +688,40 @@ public class DatabaseManager {
 
         return genres;
     }
+
+    public void setAlbumGenre(Long albumID, Long genreID) {
+        String album_genre = """
+                INSERT OR IGNORE INTO album_genre (
+                    album_id,
+                    genre_id
+                )
+                VALUES (?, ?)
+                """;
+        
+        try (PreparedStatement album_genre_stmt = conn.prepareStatement(album_genre)) {
+            album_genre_stmt.setLong(1, albumID);
+            album_genre_stmt.setLong(2, genreID);
+            album_genre_stmt.executeUpdate();
+        } catch (SQLException e) {
+            LOGGER.error("Couldn't add album {} into genre {}", albumID, genreID, e);
+        }
+    }
+
+    public void setSongGenre(Long songID, Long genreID) {
+        String song_genre = """
+                INSERT OR IGNORE INTO song_genre (
+                    song_id,
+                    genre_id
+                )
+                VALUES (?, ?)
+                """;
+        
+        try (PreparedStatement song_genre_stmt = conn.prepareStatement(song_genre)) {
+            song_genre_stmt.setLong(1, songID);
+            song_genre_stmt.setLong(2, genreID);
+            song_genre_stmt.executeUpdate();
+        } catch (SQLException e) {
+            LOGGER.error("Couldn't add song {} into genre {}", songID, genreID, e);
+        }
+    }
 }
