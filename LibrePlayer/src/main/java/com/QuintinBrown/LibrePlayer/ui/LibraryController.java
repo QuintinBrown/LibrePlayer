@@ -161,7 +161,17 @@ public class LibraryController {
             album.addProperty("thumbnailPath", thumbnailPath);
 
             LOGGER.info("Getting track count for album with ID {}", albumData.getKey());
-            album.addProperty("trackCount", database.getTrackCount(albumData.getKey()));
+            album.addProperty("discCount", albumData.getValue().getDiscCount());
+            album.addProperty("length", albumData.getValue().getLengthSeconds());
+            JsonArray genres = new JsonArray();
+            List<String> genreList = albumData.getValue().getGenres();
+            if (genreList != null) {
+                for (String genre : genreList) {
+                    genres.add(genre != null ? genre : "");
+                }
+            }
+            album.add("genres", genres);
+
             albums.add(album);
 
             LOGGER.info("Finished processing album {}", albumData.getKey());
@@ -193,6 +203,14 @@ public class LibraryController {
             track.add("artists", artists);
             track.addProperty("duration", trackData.getValue().getLengthSeconds());
             track.addProperty("discNumber", trackData.getValue().getDiscNumber());
+            JsonArray genres = new JsonArray();
+            List<String> genreList = trackData.getValue().getGenres();
+            if (genreList != null) {
+                for (String genre : genreList) {
+                    genres.add(genre != null ? genre : "");
+                }
+            }
+            track.add("genres", genres);
             tracks.add(track);
         }
 
@@ -238,6 +256,15 @@ public class LibraryController {
         metadata.addProperty("thumbnailPath", thumbnailPath);
 
         metadata.addProperty("duration", track.getLengthSeconds());
+
+        JsonArray genres = new JsonArray();
+        List<String> genreList = track.getGenres();
+        if (genreList != null) {
+            for (String genre : genreList) {
+                genres.add(genre != null ? genre : "");
+            }
+        }
+        metadata.add("genres", genres);
 
         return metadata.toString();
     }
