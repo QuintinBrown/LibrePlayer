@@ -48,4 +48,8 @@ public class LibraryAPI {
         libraryController.reconnectDB();
         logger.info("LibraryController: Database connected");
     }
+
+    public void insertAlbum(String name) {
+        libraryController.insertGenre(name);
+    }
 }

@@ -293,6 +293,10 @@ public class LibraryController {
         }
     }
 
+    public void insertGenre(String name) {
+        database.insertGenre(name);
+    }
+
     public void addUIEventListener(UIEventListener listener) {
         uiEventListeners.addIfAbsent(listener);
     }
