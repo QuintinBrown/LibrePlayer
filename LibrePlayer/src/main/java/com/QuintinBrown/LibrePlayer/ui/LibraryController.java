@@ -293,6 +293,21 @@ public class LibraryController {
         }
     }
 
+    public String getAllGenres() {
+        Map<Long, String> genreList = database.getAllGenres();
+
+        JsonArray genres = new JsonArray();
+        
+        for (Long id : genreList.keySet()) {
+            JsonObject genre = new JsonObject();
+            genre.addProperty("id", id.toString());
+            genre.addProperty("name", genreList.get(id));
+            genres.add(genre);
+        }
+
+        return genres.toString();
+    }
+
     public void insertGenre(String name) {
         database.insertGenre(name);
     }

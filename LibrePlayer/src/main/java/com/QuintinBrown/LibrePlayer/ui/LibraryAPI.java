@@ -49,6 +49,10 @@ public class LibraryAPI {
         logger.info("LibraryController: Database connected");
     }
 
+    public String getAllGenres() {
+        return libraryController.getAllGenres();
+    }
+
     public void insertAlbum(String name) {
         libraryController.insertGenre(name);
     }
