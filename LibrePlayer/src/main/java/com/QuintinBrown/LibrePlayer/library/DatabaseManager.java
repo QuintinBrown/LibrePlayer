@@ -655,4 +655,18 @@ public class DatabaseManager {
             LOGGER.error("Failed to update thumbnail path for album: {}", albumID, e);
         }
     }
+
+    public void insertGenre(String name) {
+        String insert_sql = """
+            INSERT INTO genre (name)
+            VALUES (?)
+        """;
+
+        try (PreparedStatement insert_stmt = conn.prepareStatement(insert_sql)) {
+            insert_stmt.setString(1, name);
+            insert_stmt.execute();
+        } catch (SQLException e) {
+            LOGGER.error("Failed to add genre {}", name, e);
+        }
+    }
 }
