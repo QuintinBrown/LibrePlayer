@@ -13,7 +13,10 @@ Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 1. Download the latest compressed file in the releases section (rar for Windows, tar for Linux).  
 2. Extract to the drive or folder of your choice.
 3. Run the executable (LibrePlayer.exe for Windows, bin/LibrePlayer for Linux).
-4. Click the cogwheel in the top right to import a folder containing your music, you can specify multiple folders by doing this another time.
+4. Click the cogwheel in the top right to import a folder containing your music, you can specify multiple folders by doing this another time.  
+
+
+**Sub-folders should contain no other folders inside them, i.e. scanning the Music folder in `Music/Artist - Album` works, but `Music/Artist/Album` doesn't. In this scenario, you would need to scan the Artist folders individually.**  
 
 <!-- THEMING -->
 ## Theming  
@@ -24,7 +27,8 @@ Documentation for the APIs of the application that themes can use is currently i
 This is the present default theme. The default theme will update features based on release features.  
 The next release will contain multiple themes as well as the ability to change between theme.  
 This is the current default theme:  
-<img width="1286" height="764" alt="image" src="https://github.com/user-attachments/assets/8f218c8c-9825-4f2a-bfbc-56aee3fd002f" />
+<img width="1230" height="770" alt="image" src="https://github.com/user-attachments/assets/106b3560-0169-4853-9341-aca215686da7" />
+
 
 
 
