@@ -2,6 +2,7 @@ package com.QuintinBrown.LibrePlayer.library;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -85,7 +86,7 @@ public class ImportManager {
         }
     }
 
-    public void importLibrary(Path rootFolder) {
+    public List<FailedAlbum> importLibrary(Path rootFolder) {
         LOGGER.info("Starting library import from {}", rootFolder);
 
         reportProgress("scan", "Scanning music folders...", 0, 0);
@@ -95,10 +96,11 @@ public class ImportManager {
         int totalAlbums = folders.size();
         int completedAlbums = 0;
         int failedAlbums = 0;
+        List<FailedAlbum> failed = new ArrayList<>();
 
         LOGGER.info("Found {} albums", totalAlbums);
 
-        reportProgress("import", "Found " + totalAlbums + "albums. Starting import...", 0, totalAlbums);
+        reportProgress("import", "Found " + totalAlbums + " albums. Starting import...", 0, totalAlbums);
 
         for (AlbumFolder folder : folders) {
             try {
@@ -106,6 +108,7 @@ public class ImportManager {
                 completedAlbums++;
             } catch (Exception e) {
                 failedAlbums++;
+                failed.add(new FailedAlbum(folder.getFolder(), e.getMessage()));
                 LOGGER.error("Failed importing album: {}", folder.getFolder(), e);
             }
 
@@ -116,6 +119,8 @@ public class ImportManager {
         reportProgress("completed", "Import finished. " + completedAlbums + " albums imported, " + failedAlbums + " failed.", totalAlbums, totalAlbums);
 
         LOGGER.info("Library import finished. Successful: {}, Failed: {}", completedAlbums, failedAlbums);
+        
+        return failed;
     }
 
     private void reportProgress(String stage, String message, int current, int total) {
