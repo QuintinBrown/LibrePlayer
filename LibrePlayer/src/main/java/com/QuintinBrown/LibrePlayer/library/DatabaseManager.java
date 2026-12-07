@@ -669,4 +669,23 @@ public class DatabaseManager {
             LOGGER.error("Failed to add genre {}", name, e);
         }
     }
+
+    public Map<Long, String> getAllGenres() {
+        Map<Long, String> genres = new HashMap<>();
+
+        String select_sql = """
+            SELECT id, name
+            FROM genre
+        """;
+
+        try (PreparedStatement select_stmt = conn.prepareStatement(select_sql)) {
+            try (ResultSet rs = select_stmt.executeQuery()) {
+                genres.put(rs.getLong("id"), rs.getString("name"));
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Failed to get genres", e);
+        }
+
+        return genres;
+    }
 }
