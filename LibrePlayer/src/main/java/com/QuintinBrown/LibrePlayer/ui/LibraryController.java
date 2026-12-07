@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import com.QuintinBrown.LibrePlayer.library.AlbumMetadata;
 import com.QuintinBrown.LibrePlayer.library.DatabaseManager;
+import com.QuintinBrown.LibrePlayer.library.FailedAlbum;
 import com.QuintinBrown.LibrePlayer.library.ImportManager;
 import com.QuintinBrown.LibrePlayer.library.TrackMetadata;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEvent;
@@ -77,22 +78,40 @@ public class LibraryController {
 
         Path musicDirectory = selectedFolder.toPath();
         
-        Task<Void> importTask = new Task<>() {
+        Task<List<FailedAlbum>> importTask = new Task<>() {
             @Override
-            protected Void call() {
-                importManager.importLibrary(musicDirectory);
-                return null;
+            protected List<FailedAlbum> call() {
+                return importManager.importLibrary(musicDirectory);
             }
 
             @Override
             protected void succeeded() {
                 LOGGER.info("Music library import completed");
+
+                List<FailedAlbum> failed = getValue();
+
                 notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
                     "operation", "import",
                     "stage", "completed",
                     "message", "Library import completed",
                     "progress", 1.0
                 ));
+
+                if (!failed.isEmpty()) {
+                    JsonArray failures = new JsonArray();
+                    for (FailedAlbum failure : failed) {
+                        JsonObject failedAlbum = new JsonObject();
+                        failedAlbum.addProperty("folder", failure.folder().toAbsolutePath().toString());
+                        failedAlbum.addProperty("reason", failure.reason() != null ? failure.reason() : "Unknown error");
+                        failures.add(failedAlbum);
+                    }
+
+                    notifyUI(UIEventType.LIBRARY_IMPORT_FAILURES, Map.of(
+                        "operation", "import",
+                        "count", failed.size(),
+                        "failures", failures.toString()
+                    ));
+                }
             }
 
             @Override 
