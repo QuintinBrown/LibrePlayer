@@ -312,6 +312,14 @@ public class LibraryController {
         database.insertGenre(name);
     }
 
+    public void setSongGenre(Long songID, Long genreID) {
+        database.setSongGenre(songID, genreID);
+    }
+
+    public void setAlbumGenre(Long albumID, Long genreID) {
+        database.setAlbumGenre(albumID, genreID);
+    }
+
     public void addUIEventListener(UIEventListener listener) {
         uiEventListeners.addIfAbsent(listener);
     }

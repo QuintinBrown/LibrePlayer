@@ -53,7 +53,15 @@ public class LibraryAPI {
         return libraryController.getAllGenres();
     }
 
-    public void insertAlbum(String name) {
+    public void insertGenre(String name) {
         libraryController.insertGenre(name);
+    }
+
+    public void setSongGenre(Long songID, Long genreID) {
+        libraryController.setSongGenre(songID, genreID);
+    }
+
+    public void setAlbumGenre(Long albumID, Long genreID) {
+        libraryController.setAlbumGenre(albumID, genreID);
     }
 }
