@@ -476,7 +476,7 @@ public class DatabaseManager {
             SELECT genre.name
             FROM genre
             JOIN album_genre on album_genre.genre_id = genre.id
-            WHERE genre_album.album_id = ?
+            WHERE album_genre.album_id = ?
                 """;
 
         String select_tracks = """
