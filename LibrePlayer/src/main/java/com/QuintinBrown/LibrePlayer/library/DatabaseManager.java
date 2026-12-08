@@ -472,6 +472,13 @@ public class DatabaseManager {
             WHERE album_artist.album_id = ?
                 """;
 
+        String select_genres = """
+            SELECT genre.name
+            FROM genre
+            JOIN album_genre on album_genre.genre_id = genre.id
+            WHERE genre_album.album_id = ?
+                """;
+
         String select_tracks = """
             SELECT id
             FROM song
@@ -481,10 +488,12 @@ public class DatabaseManager {
 
         try (PreparedStatement select_sql_stmt = conn.prepareStatement(select_sql);
              PreparedStatement select_artists_stmt = conn.prepareStatement(select_artists);
-             PreparedStatement select_tracks_stmt = conn.prepareStatement(select_tracks)) {
+             PreparedStatement select_tracks_stmt = conn.prepareStatement(select_tracks);
+             PreparedStatement select_genres_stmt = conn.prepareStatement(select_genres)) {
 
             select_artists_stmt.setLong(1, albumID);
             select_sql_stmt.setLong(1, albumID);
+            select_genres_stmt.setLong(1, albumID);
             LOGGER.info("Getting tracks with album ID {}", albumID);
             select_tracks_stmt.setLong(1, albumID);
 
@@ -504,12 +513,19 @@ public class DatabaseManager {
                     }
                 }
 
+                List<String> genres = new ArrayList<>();
+                try (ResultSet genres_rs = select_genres_stmt.executeQuery()) {
+                    while (genres_rs.next()) {
+                        genres.add(genres_rs.getString("name"));
+                    }
+                }
+
                 if (rs.next()) {
                     LOGGER.info("Database retrieved {} track IDs: {}", tracks.size(), tracks);
                     String coverPathString = rs.getString("cover_path");
                     String folderPathString = rs.getString("folder_path");
                     String thumbnailPathString = rs.getString("thumbnail_path");
-                    AlbumMetadata album = new AlbumMetadata(rs.getString("name"), folderPathString != null ? Paths.get(folderPathString) : null, coverPathString != null ? Paths.get(coverPathString) : null, rs.getString("release_date"), rs.getInt("length"), rs.getInt("discs"), tracks, artists, null, thumbnailPathString != null ? Paths.get(thumbnailPathString) : null);
+                    AlbumMetadata album = new AlbumMetadata(rs.getString("name"), folderPathString != null ? Paths.get(folderPathString) : null, coverPathString != null ? Paths.get(coverPathString) : null, rs.getString("release_date"), rs.getInt("length"), rs.getInt("discs"), tracks, artists, genres, thumbnailPathString != null ? Paths.get(thumbnailPathString) : null);
                     LOGGER.info("getAlbums() is returning AlbumMetadata");
                     return album;
                 } else {
