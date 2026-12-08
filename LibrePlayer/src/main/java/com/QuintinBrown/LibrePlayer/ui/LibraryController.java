@@ -161,6 +161,7 @@ public class LibraryController {
             album.addProperty("thumbnailPath", thumbnailPath);
 
             LOGGER.info("Getting track count for album with ID {}", albumData.getKey());
+            album.addProperty("trackCount", database.getTrackCount(albumData.getKey()));
             album.addProperty("discCount", albumData.getValue().getDiscCount());
             album.addProperty("length", albumData.getValue().getLengthSeconds());
             JsonArray genres = new JsonArray();
