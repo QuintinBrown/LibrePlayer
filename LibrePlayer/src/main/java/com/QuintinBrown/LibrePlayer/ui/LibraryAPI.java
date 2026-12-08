@@ -58,10 +58,14 @@ public class LibraryAPI {
     }
 
     public void setSongGenre(Long songID, Long genreID) {
+        logger.info("LibraryAPI: setSongGenre called");
         libraryController.setSongGenre(songID, genreID);
+        logger.info("LibraryAPI: setSongGenre returned");
     }
 
     public void setAlbumGenre(Long albumID, Long genreID) {
+        logger.info("LibraryAPI: setAlbumGenre called");
         libraryController.setAlbumGenre(albumID, genreID);
+        logger.info("LibraryAPI: setAlbumGenre returned");
     }
 }
