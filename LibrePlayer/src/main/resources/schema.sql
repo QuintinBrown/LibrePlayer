@@ -49,8 +49,8 @@ CREATE TABLE IF NOT EXISTS playlist (
 );
 
 CREATE TABLE IF NOT EXISTS genre (
-    id PRIMARY KEY,
-    name TEXT
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS album_artist (
