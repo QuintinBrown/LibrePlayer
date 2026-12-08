@@ -676,12 +676,15 @@ public class DatabaseManager {
         String select_sql = """
             SELECT id, name
             FROM genre
+            ORDER BY name COLLATE NOCASE
         """;
 
-        try (PreparedStatement select_stmt = conn.prepareStatement(select_sql)) {
-            try (ResultSet rs = select_stmt.executeQuery()) {
-                genres.put(rs.getLong("id"), rs.getString("name"));
-            }
+        try (PreparedStatement select_stmt = conn.prepareStatement(select_sql);
+             ResultSet rs = select_stmt.executeQuery()) {
+                while (rs.next()) {
+                    genres.put(rs.getLong("id"), rs.getString("name"));
+                }
+            
         } catch (SQLException e) {
             LOGGER.error("Failed to get genres", e);
         }
