@@ -705,7 +705,8 @@ public class DatabaseManager {
         try (PreparedStatement album_genre_stmt = conn.prepareStatement(album_genre)) {
             album_genre_stmt.setLong(1, albumID);
             album_genre_stmt.setLong(2, genreID);
-            album_genre_stmt.executeUpdate();
+            int rows = album_genre_stmt.executeUpdate();
+            LOGGER.info("setAlbumGenre album={} genre={} rows={}", albumID, genreID, rows);
             conn.commit();
         } catch (SQLException e) {
             LOGGER.error("Couldn't add album {} into genre {}", albumID, genreID, e);
