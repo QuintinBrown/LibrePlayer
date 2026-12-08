@@ -314,10 +314,12 @@ public class LibraryController {
     }
 
     public void setSongGenre(Long songID, Long genreID) {
+        LOGGER.info("Setting song genre with id: {} to song {}", songID, genreID);
         database.setSongGenre(songID, genreID);
     }
 
     public void setAlbumGenre(Long albumID, Long genreID) {
+        LOGGER.info("Setting album genre with id: {} to album {}", albumID, genreID);
         database.setAlbumGenre(albumID, genreID);
     }
 
