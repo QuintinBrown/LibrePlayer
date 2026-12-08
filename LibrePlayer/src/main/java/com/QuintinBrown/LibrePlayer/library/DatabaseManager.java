@@ -665,6 +665,7 @@ public class DatabaseManager {
         try (PreparedStatement insert_stmt = conn.prepareStatement(insert_sql)) {
             insert_stmt.setString(1, name);
             insert_stmt.execute();
+            conn.commit();
         } catch (SQLException e) {
             LOGGER.error("Failed to add genre {}", name, e);
         }
@@ -705,6 +706,7 @@ public class DatabaseManager {
             album_genre_stmt.setLong(1, albumID);
             album_genre_stmt.setLong(2, genreID);
             album_genre_stmt.executeUpdate();
+            conn.commit();
         } catch (SQLException e) {
             LOGGER.error("Couldn't add album {} into genre {}", albumID, genreID, e);
         }
@@ -723,6 +725,7 @@ public class DatabaseManager {
             song_genre_stmt.setLong(1, songID);
             song_genre_stmt.setLong(2, genreID);
             song_genre_stmt.executeUpdate();
+            conn.commit();
         } catch (SQLException e) {
             LOGGER.error("Couldn't add song {} into genre {}", songID, genreID, e);
         }
