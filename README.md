@@ -23,7 +23,7 @@ Capable of playing mp3, flac, wav, ogg, opus, m4a, aac, and alac files.
 
 Multiple themes including a repo are in progress.  
 Themes are made via html, css, and js files and are displayed via JavaFX WebView.  
-Documentation for the APIs of the application that themes can use is currently in the works.  
+Documentation for the APIs that themes interact with can be found [here](https://github.com/QuintinBrown/LibrePlayer/blob/main/docs/documentation-for-themes.md).  
 This is the present default theme. The default theme will update features based on release features.  
 The next release will contain multiple themes as well as the ability to change between theme.  
 This is the current default theme:  
