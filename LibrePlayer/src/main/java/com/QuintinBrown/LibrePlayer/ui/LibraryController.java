@@ -42,14 +42,17 @@ public class LibraryController {
 
         importManager.setProgressListener((stage, message, current, total) -> {
             double progress = total > 0 ? (double) current / total : -1;
-            notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
-                    "operation", "import",
-                    "stage", stage,
-                    "message", message,
-                    "current", current,
-                    "total", total,
-                    "progress", progress
-                ));
+
+            JsonObject eventData = new JsonObject();
+
+            eventData.addProperty("operation", "import");
+            eventData.addProperty("stage", stage);
+            eventData.addProperty("message", message);
+            eventData.addProperty("current", current);
+            eventData.addProperty("total", total);
+            eventData.addProperty("progress", progress);
+
+            notifyUI(UIEventType.LIBRARY_PROGRESS, eventData);
         });
     }
 
@@ -65,12 +68,14 @@ public class LibraryController {
         if (selectedFolder == null) {
             LOGGER.info("No folder selected");
 
-            notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
-                "operation", "import",
-                "stage", "cancelled",
-                "message", "import canceled",
-                "progress", -1.0
-            ));
+            JsonObject eventData = new JsonObject();
+
+            eventData.addProperty("operation", "import");
+            eventData.addProperty("stage", "cancelled");
+            eventData.addProperty("message", "Import cancelled");
+            eventData.addProperty("progress", -1.0);
+
+            notifyUI(UIEventType.LIBRARY_PROGRESS, eventData);
             return;
         }
 
@@ -90,27 +95,41 @@ public class LibraryController {
 
                 List<FailedAlbum> failed = getValue();
 
-                notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
-                    "operation", "import",
-                    "stage", "completed",
-                    "message", "Library import completed",
-                    "progress", 1.0
-                ));
+                JsonObject successData = new JsonObject();
+
+                successData.addProperty("operation", "import");
+                successData.addProperty("stage", "completed");
+                successData.addProperty("message", "Library import completed");
+                successData.addProperty("progress", 1.0);
+
+                notifyUI(UIEventType.LIBRARY_PROGRESS, successData);
 
                 if (!failed.isEmpty()) {
+                    JsonObject eventData = new JsonObject();
+                    eventData.addProperty("operation", "import");
+                    eventData.addProperty("count", failed.size());
+
                     JsonArray failures = new JsonArray();
+
                     for (FailedAlbum failure : failed) {
                         JsonObject failedAlbum = new JsonObject();
-                        failedAlbum.addProperty("folder", failure.folder().toAbsolutePath().toString());
-                        failedAlbum.addProperty("reason", failure.reason() != null ? failure.reason() : "Unknown error");
+
+                        failedAlbum.addProperty(
+                            "folder",
+                            failure.folder().toAbsolutePath().toString()
+                        );
+
+                        failedAlbum.addProperty(
+                            "reason",
+                            failure.reason() != null ? failure.reason() : "Unknown error"
+                        );
+
                         failures.add(failedAlbum);
                     }
 
-                    notifyUI(UIEventType.LIBRARY_IMPORT_FAILURES, Map.of(
-                        "operation", "import",
-                        "count", failed.size(),
-                        "failures", failures.toString()
-                    ));
+                    eventData.add("failures", failures);
+
+                    notifyUI(UIEventType.LIBRARY_IMPORT_FAILURES, eventData);
                 }
             }
 
@@ -118,12 +137,14 @@ public class LibraryController {
             protected void failed() {
                 LOGGER.error("Music library import failed", getException());
 
-                notifyUI(UIEventType.LIBRARY_PROGRESS, Map.of(
-                    "operation", "import",
-                    "stage", "failed",
-                    "message", "Library import failed",
-                    "progress", -1.0
-                ));
+                JsonObject eventData = new JsonObject();
+
+                eventData.addProperty("operation", "import");
+                eventData.addProperty("stage", "failed");
+                eventData.addProperty("message", "Library import failed");
+                eventData.addProperty("progress", -1.0);
+
+                notifyUI(UIEventType.LIBRARY_PROGRESS, eventData);
             }
         };
 
@@ -274,7 +295,7 @@ public class LibraryController {
         database.openConnection();
     }
 
-    private void notifyUI(UIEventType type, Object data) {
+    private void notifyUI(UIEventType type, JsonObject data) {
         Runnable dispatch = () -> {
             UIEvent event = new UIEvent(type, data);
 
@@ -301,7 +322,7 @@ public class LibraryController {
         
         for (Long id : genreList.keySet()) {
             JsonObject genre = new JsonObject();
-            genre.addProperty("id", id.toString());
+            genre.addProperty("id", id);
             genre.addProperty("name", genreList.get(id));
             genres.add(genre);
         }
