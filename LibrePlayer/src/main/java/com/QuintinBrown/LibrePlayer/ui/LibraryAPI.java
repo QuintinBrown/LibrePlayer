@@ -86,6 +86,6 @@ public class LibraryAPI {
     }
 
     public String getGenreFromAlbum(String albumID) {
-        return libraryController.getGenreFromSong(Long.parseLong(albumID));
+        return libraryController.getGenreFromAlbum(Long.parseLong(albumID));
     }
 }
