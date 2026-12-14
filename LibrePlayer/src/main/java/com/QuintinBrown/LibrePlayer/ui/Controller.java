@@ -33,6 +33,8 @@ public class Controller {
     private PlaybackListener playbackListener;
     private Long currentTrackID;
 
+    private boolean shuffleEnabled = false;
+
     private RepeatMode repeatMode = RepeatMode.NONE;
 
     private final CopyOnWriteArrayList<UIEventListener> uiEventListeners = new CopyOnWriteArrayList<>();
@@ -97,22 +99,28 @@ public class Controller {
             }
 
             case RepeatMode.REPEAT_ALL -> {
-                // Try the next track normally
-                trackID = playbackQueue.next();
+                if (shuffleEnabled) {
+                    trackID = playbackQueue.randomNext();
+                } else {
+                    trackID = playbackQueue.next();
+                
 
-                // If we've reached the end, return to the beginning
-                if (trackID == null) {
-                    List<Long> queue = playbackQueue.getQueue();
+                    // If we've reached the end, return to the beginning
+                    if (trackID == null) {
+                        List<Long> queue = playbackQueue.getQueue();
 
-                    if (!queue.isEmpty()) {
-                        playbackQueue.setCurrentTrack(queue.get(0));
-                        trackID = queue.get(0);
+                        if (!queue.isEmpty()) {
+                            playbackQueue.setCurrentTrack(queue.get(0));
+                            trackID = queue.get(0);
+                        }
                     }
                 }
             }
 
             case RepeatMode.NONE -> {
-                trackID = playbackQueue.next();
+                trackID = shuffleEnabled
+                        ? playbackQueue.randomNext()
+                        : playbackQueue.next();
             }
         }
 
@@ -380,9 +388,15 @@ public class Controller {
         notifyUI(UIEventType.REPEAT_MODE_CHANGED, repeatMode);
     }
 
-    public RepeatMode getRepeatMode() {
-        return repeatMode;
+    public void toggleShuffle() {
+        shuffleEnabled = !shuffleEnabled;
+
+        notifyUI(UIEventType.SHUFFLE_MODE_CHANGED, shuffleEnabled);
     }
+
+    public RepeatMode getRepeatMode(){return repeatMode;}
+
+    public boolean isShuffleEnabled(){return shuffleEnabled;}
 
     public Duration getPosition(){return PLAYER.getPosition();}
 
