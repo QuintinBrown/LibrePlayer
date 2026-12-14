@@ -747,4 +747,51 @@ public class DatabaseManager {
             LOGGER.error("Couldn't add song {} into genre {}", songID, genreID, e);
         }
     }
+
+    public void removeGenreFromAlbum(Long genreID, Long albumID) {
+        String delete_string = """
+            DELETE FROM album_genre
+            WHERE album_id = ? AND genre_id = ?
+        """;
+
+        try (PreparedStatement delete_stmt = conn.prepareStatement(delete_string)) {
+            delete_stmt.setLong(1, albumID);
+            delete_stmt.setLong(2, genreID);
+            delete_stmt.executeUpdate();
+            conn.commit();
+        } catch (SQLException e) {
+            LOGGER.error("Failed to delete genre: {} from album: {}", genreID, albumID, e);
+        }
+    }
+
+    public void removeGenreFromSong(Long genreID, Long songID) {
+        String delete_string = """
+            DELETE FROM song_genre
+            WHERE song_id = ? AND genre_ID = ?
+        """;
+
+        try (PreparedStatement delete_stmt = conn.prepareStatement(delete_string)) {
+            delete_stmt.setLong(1, songID);
+            delete_stmt.setLong(2, genreID);
+            delete_stmt.executeUpdate();
+            conn.commit();
+        } catch (SQLException e) {
+            LOGGER.error("Failed to delete genre: {} from song: {}", genreID, songID, e);
+        }
+    }
+
+    public void deleteGenre(Long genreID) {
+        String delete_string = """
+            DELETE FROM genre
+            WHERE id = ?
+        """;
+
+        try (PreparedStatement delete_stmt = conn.prepareStatement(delete_string)) {
+            delete_stmt.setLong(1, genreID);
+            delete_stmt.executeUpdate();
+            conn.commit();
+        } catch (SQLException e) {
+            LOGGER.error("Failed to delete genre: {}", genreID, e);
+        }
+    }
 }
