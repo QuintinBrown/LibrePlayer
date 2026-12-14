@@ -794,4 +794,53 @@ public class DatabaseManager {
             LOGGER.error("Failed to delete genre: {}", genreID, e);
         }
     }
+
+    public Map<Long, String> getGenreFromSong(Long songID) {
+        String select_string = """
+            SELECT genre.name, song_genre.genre_id
+            FROM song_genre
+            JOIN genre ON genre.id = song_genre.genre_id
+            WHERE song_genre.song_id = ?
+        """;
+
+        Map<Long, String> song_genres = new HashMap<>();
+
+        try (PreparedStatement select_stmt = conn.prepareStatement(select_string)) {
+            select_stmt.setLong(1, songID);
+            try (ResultSet rs = select_stmt.executeQuery()) {
+                while (rs.next()) {
+                   song_genres.put(rs.getLong("genre_id"), rs.getString("name"));
+                }
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Failed getting genres from song {}", songID, e);
+        }
+
+        return song_genres;
+    }
+
+
+    public Map<Long, String> getGenreFromAlbum(Long albumID) {
+        String select_string = """
+            SELECT genre.name, album_genre.genre_id
+            FROM album_genre
+            JOIN genre ON genre.id = album_genre.genre_id
+            WHERE album_genre.album_id = ?
+        """;
+
+        Map<Long, String> album_genres = new HashMap<>();
+
+        try (PreparedStatement select_stmt = conn.prepareStatement(select_string)) {
+            select_stmt.setLong(1, albumID);
+            try (ResultSet rs = select_stmt.executeQuery()) {
+                while (rs.next()) {
+                   album_genres.put(rs.getLong("genre_id"), rs.getString("name"));
+                }
+            }
+        } catch (SQLException e) {
+            LOGGER.error("Failed getting genres from album {}", albumID, e);
+        }
+
+        return album_genres;
+    }
 }
