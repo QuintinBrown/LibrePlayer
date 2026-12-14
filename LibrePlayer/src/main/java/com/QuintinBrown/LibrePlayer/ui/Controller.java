@@ -21,6 +21,7 @@ import com.QuintinBrown.LibrePlayer.playback.RepeatMode;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEvent;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEventListener;
 import com.QuintinBrown.LibrePlayer.ui.event.UIEventType;
+import com.google.gson.JsonArray;
 
 import javafx.stage.FileChooser;
 
@@ -296,7 +297,7 @@ public class Controller {
     }
 
     private void notifyQueueChanged() {
-        notifyUI(UIEventType.QUEUE_CHANGED, getPlaybackQueue());
+        notifyUI(UIEventType.QUEUE_CHANGED, getPlaybackQueueJS());
 
         notifyUI(UIEventType.QUEUE_INDEX_CHANGED, getQueueIndex());
     }
@@ -401,6 +402,15 @@ public class Controller {
     public Duration getPosition(){return PLAYER.getPosition();}
 
     public List<Long> getPlaybackQueue(){return playbackQueue.getQueue();}
+
+    private String getPlaybackQueueJS() {
+        JsonArray ids = new JsonArray();
+        for (Long id : playbackQueue.getQueue()) {
+            ids.add(id);
+        }
+
+        return ids.toString();
+    }
 
     public Long getCurrentTrackID(){return currentTrackID;}
 
