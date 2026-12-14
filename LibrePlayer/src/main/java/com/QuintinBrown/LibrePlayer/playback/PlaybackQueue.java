@@ -2,6 +2,7 @@ package com.QuintinBrown.LibrePlayer.playback;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +16,8 @@ public class PlaybackQueue {
     private final List<Long> queue;
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PlaybackQueue.class);
+
+    private final Random random = new Random();
 
 
     public PlaybackQueue() {
@@ -104,6 +107,26 @@ public class PlaybackQueue {
 
         LOGGER.info("Current index after advancing: {}", currentIndex);
         LOGGER.info("Current track ID: {}", currentTrackID);
+
+        return currentTrackID;
+    }
+
+    public Long randomNext() {
+        if (queue.isEmpty()) {
+            return null;
+        }
+
+        if (queue.size() == 1) {
+            return queue.get(0);
+        }
+
+        int randomIndex;
+
+        do {
+            randomIndex = random.nextInt(queue.size());
+        } while (randomIndex == currentIndex);
+
+        skipToIndex(randomIndex);
 
         return currentTrackID;
     }
