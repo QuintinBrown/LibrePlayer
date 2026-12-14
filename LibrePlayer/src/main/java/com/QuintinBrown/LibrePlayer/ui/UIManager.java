@@ -33,6 +33,8 @@ public class UIManager {
     private final LibraryController libraryController;
     private final LibraryAPI libraryAPI;
 
+    private final LoggingAPI loggingAPI;
+
     private Logger logger = LoggerFactory.getLogger(UIManager.class);
     
     public UIManager(Stage stage, Controller controller) {
@@ -48,6 +50,7 @@ public class UIManager {
         this.libraryController = new LibraryController(stage, controller.getDatabase());
         this.playerAPI = new PlayerAPI(controller, libraryController);
         this.libraryAPI = new LibraryAPI(libraryController, controller);
+        this.loggingAPI = new LoggingAPI();
 
         webEngine.setOnAlert(event ->
             logger.info("[JavaScript Alert] " + event.getData())
@@ -78,18 +81,7 @@ public class UIManager {
                 window.setMember("player", playerAPI);
                 window.setMember("themes", themeAPI);
                 window.setMember("library", libraryAPI);
-
-                window.setMember("javaConsole", new Object() {
-
-                    public void log(String message) {
-                        System.out.println("[JS] " + message);
-                    }
-
-                    public void error(String message) {
-                        System.err.println("[JS ERROR] " + message);
-                    }
-
-                });
+                window.setMember("logger", loggingAPI);
 
                 logger.info("Player API registered");
                 logger.info("Library API registered");
