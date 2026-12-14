@@ -342,4 +342,34 @@ public class LibraryController {
     public void removeUIEventListener(UIEventListener listener) {
         uiEventListeners.remove(listener);
     }
+
+    public String getGenreFromSong(Long songID) {
+        Map<Long, String> songGenres = database.getGenreFromSong(songID);
+
+        JsonArray genres = new JsonArray();
+
+        for (Long id : songGenres.keySet()) {
+            JsonObject genre = new JsonObject();
+            genre.addProperty("id", id);
+            genre.addProperty("name", songGenres.get(id));
+            genres.add(genre);
+        }
+
+        return genres.toString();
+    }
+
+    public String getGenreFromAlbum(Long albumID) {
+        Map<Long, String> albumGenres = database.getGenreFromAlbum(albumID);
+
+        JsonArray genres = new JsonArray();
+
+        for (Long id : albumGenres.keySet()) {
+            JsonObject genre = new JsonObject();
+            genre.addProperty("id", id);
+            genre.addProperty("name", albumGenres.get(id));
+            genres.add(genre);
+        }
+
+        return genres.toString();
+    }
 }

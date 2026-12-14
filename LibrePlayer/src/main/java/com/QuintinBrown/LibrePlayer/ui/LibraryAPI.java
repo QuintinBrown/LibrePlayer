@@ -80,4 +80,12 @@ public class LibraryAPI {
     public void removeGenreFromAlbum(String genreID, String albumID) {
         libraryController.removeGenreFromAlbum(Long.parseLong(genreID), Long.parseLong(albumID));
     }
+
+    public String getGenreFromSong(String songID) {
+        return libraryController.getGenreFromSong(Long.parseLong(songID));
+    }
+
+    public String getGenreFromAlbum(String albumID) {
+        return libraryController.getGenreFromSong(Long.parseLong(albumID));
+    }
 }
