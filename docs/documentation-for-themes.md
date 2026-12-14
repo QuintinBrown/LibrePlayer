@@ -17,56 +17,56 @@
 **These are both Asyncrhronous Events**
 
 ### Library Progress
-{
-    "operation": "import",
-    "stage": "scanning",
-    "message": "Scanning music files",
-    "current": 1,
-    "total": 100,
-    "progress": 0.01
-}
+{  
+    &emsp;"operation": "import",  
+    &emsp;"stage": "scanning",  
+    &emsp;"message": "Scanning music files",  
+    &emsp;"current": 1,  
+    &emsp;"total": 100,  
+    &emsp;"progress": 0.01  
+}  
 
-{
-    "operation": "import",
-    "stage": "completed",
-    "message": "Library import completed",
-    "progress": 1.0
-}
+{  
+    &emsp;"operation": "import",  
+    &emsp;"stage": "completed",  
+    &emsp;"message": "Library import completed",  
+    &emsp;"progress": 1.0  
+}  
 
 ### Library Import Failures
-{
-    "operation": "import",
-    "count": 2,
-    "failures": [
-        {
-            "folder": "/music/album1",
-            "reason": "Failed to extract metadata"
-        },
-        {
-            "folder": "/music/album2",
-            ...
-        }
-    ]
-}
+{  
+    &emsp;"operation": "import",  
+    &emsp;"count": 2,  
+    &emsp;"failures": [  
+        &emsp;&emsp;{  
+            &emsp;&emsp;&emsp;"folder": "/music/album1",  
+            &emsp;&emsp;&emsp;"reason": "Failed to extract metadata"  
+        &emsp;&emsp;},  
+        &emsp;&emsp;{  
+            &emsp;&emsp;&emsp;"folder": "/music/album2",  
+            &emsp;&emsp;&emsp;...  
+        &emsp;&emsp;}  
+    &emsp;]  
+}  
 
-**This is dispatched as failures occur**
-{
-    "operation": "import",
-    "stage": "failed",
-    "message": "Library import failed",
-    "progress": -1.0
-}
+**This is dispatched as failures occur**  
+{  
+    &emsp;"operation": "import",  
+    &emsp;"stage": "failed",  
+    &emsp;"message": "Library import failed",  
+    &emsp;"progress": -1.0  
+}  
 
-**This represents an exception that causes the entire import to fail**
-{
-    "operation": "import",
-    "stage": "cancelled",
-    "message": "Import cancelled",
-    "progress": -1.0
-}
+**This represents an exception that causes the entire import to fail**  
+{  
+    &emsp;"operation": "import",  
+    &emsp;"stage": "cancelled",  
+    &emsp;"message": "Import cancelled",  
+    &emsp;"progress": -1.0  
+}  
 
 # Player API
-**All player functions can be accessed with player.\***
+**All player functions can be accessed with player.\***  
 
 ## Functions
 - void openFile()
@@ -126,37 +126,38 @@
 
 ## JSON Returns
 ### getCurrentTrackMetadata
-{
-    "id": 1,
-    "title": "Title",
-    "artists": ["Artist 1", "Artist 2"],
-    "album": "Album Title",
-    "releaseDate": "YYYY-MM-DD",
-    "discNumber": 1,
-    "artworkPath": "file:///art/covers/1.jpg",
-    "thumbnailPath": "file:///art/thumbnails/1.jpg",
-    "duration": 120,
-    "genres": ["Genre 1", "Genre 2"]
-}
+{  
+    &emsp;"id": 1,  
+    &emsp;"title": "Title",  
+    &emsp;"artists": ["Artist 1", "Artist 2"],  
+    &emsp;"album": "Album Title",  
+    &emsp;"releaseDate": "YYYY-MM-DD",  
+    &emsp;"discNumber": 1,  
+    &emsp;"artworkPath": "file:///art/covers/1.jpg",  
+    &emsp;"thumbnailPath": "file:///art/thumbnails/1.jpg",  
+    &emsp;"duration": 120,  
+    &emsp;"genres": ["Genre 1", "Genre 2"]  
+}  
 
 ### getPlaybackQueue
-[
-    {
-        "id": 1,
-        "title": "Title",
-        "artists": ["Artist 1", "Artist 2"],
-        "album": "Album Title",
-        "releaseDate": "YYYY-MM-DD",
-        "discNumber": 1,
-        "artworkPath": "file:///art/covers/1.jpg",
-        "thumbnailPath": "file:///art/thumbnails/1.jpg",
-        "duration": 120,
-        "genres": ["Genre 1", "Genre 2"]
-    },
-    {
-        "id": 2,
-        ...
-]
+[  
+    &emsp;{  
+        &emsp;&emsp;"id": 1,  
+        &emsp;&emsp;"title": "Title",  
+        &emsp;&emsp;"artists": ["Artist 1", "Artist 2"],  
+        &emsp;&emsp;"album": "Album Title",  
+        &emsp;&emsp;"releaseDate": "YYYY-MM-DD",  
+        &emsp;&emsp;"discNumber": 1,  
+        &emsp;&emsp;"artworkPath": "file:///art/covers/1.jpg",  
+        &emsp;&emsp;"thumbnailPath": "file:///art/thumbnails/1.jpg",  
+        &emsp;&emsp;"duration": 120,  
+        &emsp;&emsp;"genres": ["Genre 1", "Genre 2"]  
+    &emsp;},  
+    &emsp;{  
+        &emsp;&emsp;"id": 2,  
+        &emsp;&emsp;...  
+    &emsp;}  
+]  
 
 # Library API
 **All library functions can be accessed with library.\***
@@ -193,80 +194,80 @@
 
 ## JSON Returns
 ### getAlbums
-[
-    {
-        "id": 1,
-        "title": "Album 1",
-        "releaseDate": "YYYY-MM-DD",
-        "artists": ["Artist 1", "Artist 2"],
-        "coverPath": "file:///art/covers/1.jpg",
-        "thumbnailPath": "file:///art/thumbnails/1.jpg",
-        "trackCount": 10,
-        "discCount": 2,
-        "length": 1200,
-        "genres": ["Genre 1", "Genre 2"]
-    },
-    {
-        "id": 2,
-        ...
-    }
-]
+[  
+    &emsp;{  
+        &emsp;&emsp;"id": 1,  
+        &emsp;&emsp;"title": "Album 1",  
+        &emsp;&emsp;"releaseDate": "YYYY-MM-DD",  
+        &emsp;&emsp;"artists": ["Artist 1", "Artist 2"],  
+        &emsp;&emsp;"coverPath": "file:///art/covers/1.jpg",  
+        &emsp;&emsp;"thumbnailPath": "file:///art/thumbnails/1.jpg",  
+        &emsp;&emsp;"trackCount": 10,  
+        &emsp;&emsp;"discCount": 2,  
+        &emsp;&emsp;"length": 1200,  
+        &emsp;&emsp;"genres": ["Genre 1", "Genre 2"]  
+    &emsp;},  
+    &emsp;{  
+        &emsp;&emsp;"id": 2,  
+        &emsp;&emsp;...  
+    &emsp;}  
+]  
 
 ### getAlbumTracks
-[
-    {
-        "id": 1,
-        "title": "Title",
-        "trackNumber": 1,
-        "artists": ["Artist 1", "Artist 2"],
-        "duration": 120,
-        "discNumber": 1,
-        "genres": ["Genre 1", "Genre 2"]
-    },
-    {
-        "id": 2,
-        ...
-    }
+[  
+    &emsp;{  
+        &emsp;&emsp;"id": 1,  
+        &emsp;&emsp;"title": "Title",  
+        &emsp;&emsp;"trackNumber": 1,  
+        &emsp;&emsp;"artists": ["Artist 1", "Artist 2"],  
+        &emsp;&emsp;"duration": 120,  
+        &emsp;&emsp;"discNumber": 1,  
+        &emsp;&emsp;"genres": ["Genre 1", "Genre 2"]  
+    &emsp;},  
+    &emsp;{  
+        &emsp;&emsp;"id": 2,  
+        &emsp;&emsp;...  
+    &emsp;}  
 ]
 
 ### getAllGenres
-[
-    {
-        "id": 1,
-        "name": "First Genre"
-    },
-    {
-        "id": 2,
-        "name": "Second Genre"
-    }
-]
+[  
+    &emsp;{  
+        &emsp;&emsp;"id": 1,  
+        &emsp;&emsp;"name": "First Genre"  
+    &emsp;},  
+    &emsp;{  
+        &emsp;&emsp;"id": 2,  
+        &emsp;&emsp;"name": "Second Genre"  
+    &emsp;}  
+]  
 
 ### getGenreFromSong
-[
-    {
-        "id": 1,
-        "name": "First Genre"
-    },
-    {
-        "id": 2,
-        "name": "Second Genre"
-    }
-]
+[  
+    &emsp;{  
+        &emsp;&emsp;"id": 1,  
+        &emsp;&emsp;"name": "First Genre"  
+    &emsp;},  
+    &emsp;{  
+        &emsp;&emsp;"id": 2,  
+        &emsp;&emsp;"name": "Second Genre"  
+    &emsp;}  
+]  
 
 ### getGenreFromAlbum
-[
-    {
-        "id": 1,
-        "name": "First Genre"
-    },
-    {
-        "id": 2,
-        "name": "Second Genre"
-    }
-]
+[  
+    &emsp;{  
+        &emsp;&emsp;"id": 1,  
+        &emsp;&emsp;"name": "First Genre" 
+    &emsp;},  
+    &emsp;{  
+        &emsp;&emsp;"id": 2,  
+        &emsp;&emsp;"name": "Second Genre"  
+    &emsp;}  
+]  
 
 # Theme API
-**All theme functions can be accessed with theme.\***
+**All theme functions can be accessed with theme.\***  
 
 ## Functions
 - String getAvailableThemes()
@@ -277,7 +278,7 @@
     - Changes the theme to the theme of the selected name and reloading the front end
 
 # Logging API
-**All logging functions can be accessed with logger.\*, the messages are then added to the LibrePlayer.log with the prefix "Error/Warn/.. from JavaScript: message**
+**All logging functions can be accessed with logger.\*, the messages are then added to the LibrePlayer.log with the prefix "Error/Warn/.. from JavaScript: message**  
 
 ## Functions
 - void logError(String message)
