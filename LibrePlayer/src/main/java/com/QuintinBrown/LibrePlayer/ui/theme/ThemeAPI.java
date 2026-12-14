@@ -1,6 +1,9 @@
 package com.QuintinBrown.LibrePlayer.ui.theme;
 
 import java.io.IOException;
+import java.nio.file.Path;
+
+import com.google.gson.JsonArray;
 
 public class ThemeAPI {
 
@@ -10,12 +13,17 @@ public class ThemeAPI {
         this.themeManager = themeManager;
     }
 
-    public String[] getAvailableThemes() {
+    public String getAvailableThemes() {
+        JsonArray themes = new JsonArray();
         try {
-            return themeManager.getAvailableThemeNames().toArray(new String[0]);
+            for (Path themePath : themeManager.getAvailableThemes()) {
+                themes.add(themePath.toString());
+            }
         } catch (IOException e) {
             throw new RuntimeException("Failed to retrieve themes", e);
         }
+
+        return themes.toString();
     }
 
     public String getCurrentTheme(){return themeManager.getCurrentTheme();}
