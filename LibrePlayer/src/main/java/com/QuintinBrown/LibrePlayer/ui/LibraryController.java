@@ -230,7 +230,7 @@ public class LibraryController {
 
         JsonObject metadata = new JsonObject();
 
-        metadata.addProperty("id", String.valueOf(trackID));
+        metadata.addProperty("id", trackID);
         metadata.addProperty("title", track.getTitle());
         JsonArray artists = new JsonArray();
         List<String> artistList = track.getArtists();
