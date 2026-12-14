@@ -169,6 +169,10 @@ public class PlayerAPI {
         controller.setRepeatMode(repeatMode);
     }
 
+    public void toggleShuffle() {
+        controller.toggleShuffle();
+    }
+
     public RepeatMode getRepeatMode() {return controller.getRepeatMode();}
 
     public Duration getPosition() {return controller.getPosition();}
