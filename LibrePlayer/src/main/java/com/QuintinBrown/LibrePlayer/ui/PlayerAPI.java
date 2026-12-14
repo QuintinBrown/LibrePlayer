@@ -82,9 +82,9 @@ public class PlayerAPI {
         controller.playPreviousTrack();
     }
 
-    public String getCurrentTrackID() {
+    public Long getCurrentTrackID() {
         Long id = controller.getCurrentTrackID();
-        return String.valueOf(id);
+        return id;
     }
 
     public String getCurrentTrackMetadata() {
