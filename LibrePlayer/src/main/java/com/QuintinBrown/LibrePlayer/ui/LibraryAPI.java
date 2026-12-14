@@ -68,4 +68,16 @@ public class LibraryAPI {
         libraryController.setAlbumGenre(Long.parseLong(albumID), Long.parseLong(genreID));
         logger.info("LibraryAPI: setAlbumGenre returned");
     }
+
+    public void deleteGenre(String id) {
+        libraryController.deleteGenre(Long.parseLong(id));
+    }
+
+    public void removeGenreFromSong(String genreID, String songID) {
+        libraryController.removeGenreFromSong(Long.parseLong(genreID), Long.parseLong(songID));
+    }
+
+    public void removeGenreFromAlbum(String genreID, String albumID) {
+        libraryController.removeGenreFromAlbum(Long.parseLong(genreID), Long.parseLong(albumID));
+    }
 }

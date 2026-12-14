@@ -323,6 +323,18 @@ public class LibraryController {
         database.setAlbumGenre(albumID, genreID);
     }
 
+    public void deleteGenre(Long genreID) {
+        database.deleteGenre(genreID);
+    }
+
+    public void removeGenreFromSong(Long genreID, Long songID) {
+        database.removeGenreFromSong(genreID, songID);
+    }
+
+    public void removeGenreFromAlbum(Long genreID, Long albumID) {
+        database.removeGenreFromAlbum(genreID, albumID);
+    }
+
     public void addUIEventListener(UIEventListener listener) {
         uiEventListeners.addIfAbsent(listener);
     }
