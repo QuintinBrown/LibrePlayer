@@ -125,11 +125,11 @@ public class PlayerAPI {
         logger.info("playerAPI: queue cleared");
     }
 
-    public String getCurrentQueueIndex() {
+    public long getCurrentQueueIndex() {
         logger.debug("playerAPI: getCurrentQueueIndex called");
         long index = controller.getQueueIndex();
         logger.debug("playerAPI: Current queue index is: {}", index);
-        return String.valueOf(index);
+        return index;
     }
 
     public void playQueuedTrack(int index) {
