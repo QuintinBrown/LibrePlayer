@@ -15,14 +15,14 @@ public class ThemeAPI {
 
     public String getAvailableThemes() {
         JsonArray themes = new JsonArray();
+    
         try {
-            for (Path themePath : themeManager.getAvailableThemes()) {
-                themes.add(themePath.toString());
+            for (String themeName : themeManager.getAvailableThemeNames()) {
+                themes.add(themeName);
             }
         } catch (IOException e) {
             throw new RuntimeException("Failed to retrieve themes", e);
         }
-
         return themes.toString();
     }
 
