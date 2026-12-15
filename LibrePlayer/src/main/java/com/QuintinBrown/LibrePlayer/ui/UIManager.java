@@ -79,7 +79,7 @@ public class UIManager {
                     webEngine.executeScript("window");
 
                 window.setMember("player", playerAPI);
-                window.setMember("themes", themeAPI);
+                window.setMember("theme", themeAPI);
                 window.setMember("library", libraryAPI);
                 window.setMember("logger", loggingAPI);
 
