@@ -98,6 +98,14 @@ public class UIManager {
                     "typeof window.library.getAlbums"
                 );
 
+                Object loggerType = webEngine.executeScript(
+                    "typeof window.logger"
+                );
+                
+                Object loggerMethod = webEngine.executeScript(
+                    "typeof window.logger.info"
+                );
+
                 webEngine.executeScript(
                     "console.log('Java bridge registered');" +
                     "if (typeof window.onJavaBridgeReady === 'function') {" +
