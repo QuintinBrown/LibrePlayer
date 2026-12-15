@@ -85,6 +85,9 @@ public class UIManager {
 
                 logger.info("Player API registered");
                 logger.info("Library API registered");
+                logger.info("LoggingAPI registered: " + webEngine.executeScript("typeof window.logger"));
+                
+                logger.info("logInfo method: " + webEngine.executeScript("typeof window.logger.logInfo"));
 
                 Object result = webEngine.executeScript(
                     "typeof window.player"
